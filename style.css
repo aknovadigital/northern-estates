@@ -12,3 +12,26 @@
 @media (min-width:1400px){
   .hero{min-height:700px}
 }
+
+
+/* First-screen hero: fill the viewport beneath the sticky navigation */
+.hero{
+  min-height:calc(100vh - 58px);
+  min-height:calc(100svh - 58px);
+}
+.hero-image{
+  inset:0;
+  transform:scale(1.10);
+}
+.hero-content{
+  padding-top:clamp(72px,10vh,110px);
+  padding-bottom:clamp(72px,10vh,110px);
+}
+@media (min-width:1400px){
+  .hero{min-height:calc(100vh - 58px);min-height:calc(100svh - 58px)}
+}
+@media (max-width:760px){
+  .hero{min-height:calc(100vh - 60px);min-height:calc(100svh - 60px)}
+  .hero-content{padding-top:64px;padding-bottom:64px}
+  .hero-image{transform:scale(1.04)}
+}
