@@ -82,3 +82,13 @@ body{font-size:15px}
   .benefit-grid strong{font-size:12px}
   .benefit-grid span{font-size:11px}
 }
+
+
+/* Discreet agency credit aligned to the right side of the footer */
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.agency-credit{font-size:9px;color:#9eada6;text-align:right;white-space:nowrap}
+.agency-credit strong{color:#d2b579;font-weight:600;letter-spacing:.025em}
+@media(max-width:480px){
+  .footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}
+  .agency-credit{text-align:left}
+}
