@@ -49,3 +49,36 @@
   .hero .button{font-size:13px;padding:16px 24px}
   .hero-points{font-size:12px;gap:30px;margin-top:32px}
 }
+
+
+/* Site-wide typography refinement: slightly larger and easier to read */
+body{font-size:15px}
+.main-nav a{font-size:12px}
+.section-heading h2,.about h2{font-size:clamp(30px,3.2vw,39px)}
+.section-heading>p:last-child{font-size:13px;line-height:1.8}
+.property-card h3{font-size:17px}
+.property-card-body>p:not(.card-kicker){font-size:12px;line-height:1.75}
+.property-card a{font-size:12px}
+.card-kicker,.property-card .card-kicker{font-size:10px}
+.about-intro{font-size:13px;line-height:1.8}
+.benefit-grid strong{font-size:12px}
+.benefit-grid span{font-size:11px;line-height:1.55}
+.contact-copy>p:not(.eyebrow){font-size:13px;line-height:1.85}
+.service-note p{font-size:11px;line-height:1.8}
+.enquiry-form h3{font-size:21px}
+.form-intro{font-size:11px}
+.form-grid label{font-size:10px}
+.form-grid input,.form-grid select,.form-grid textarea{font-size:12px}
+.privacy-note{font-size:9px;line-height:1.65}
+.site-footer .footer-top p{font-size:11px;line-height:1.8}
+.site-footer nav a{font-size:11px}
+.footer-bottom{font-size:10px}
+@media(max-width:760px){
+  .section-heading h2,.about h2{font-size:30px}
+  .section-heading>p:last-child{font-size:12px}
+  .property-card h3{font-size:16px}
+  .property-card-body>p:not(.card-kicker){font-size:11px}
+  .about-intro,.contact-copy>p:not(.eyebrow){font-size:12px}
+  .benefit-grid strong{font-size:12px}
+  .benefit-grid span{font-size:11px}
+}
