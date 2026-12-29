@@ -32,9 +32,6 @@ $$('[data-words]').forEach((h) => {
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { h.classList.add('on'); io.disconnect(); } }, { rootMargin: '0px 0px -22% 0px' }).observe(h);
 });
 
-/* ---------- Light that drifts by itself (footer sky) ---------- */
-const drift = (t, r) => ({ x: r.left + r.width * (0.62 + 0.13 * Math.sin(t / 3800)), y: r.top + r.height * (0.3 + 0.09 * Math.sin(t / 2600 + 1)) });
-
 /* ---------- The film: lit home, then drawn, built and lit again ---------- */
 const film = $('[data-film]');
 const F = {};
@@ -80,8 +77,8 @@ function drawFilm() {
   set(F.scan, 'transform', `translate3d(0,${((cut / 100) * F.bh).toFixed(1)}px,0)`);
   set(F.scan, 'opacity', built ? (seg(u, 2.95, 3.1) * (1 - seg(u, 4.6, 4.78))).toFixed(3) : '0');
 
-  // Windows go out one at a time, and come back on once the home is ready
-  F.wins.forEach((w, i) => set(w, 'opacity', (built ? seg(u, 4.7 + i * 0.07, 4.78 + i * 0.07) : 1 - seg(u, 0.12 + i * 0.05, 0.2 + i * 0.05)).toFixed(3)));
+  // Every window dims together, and glows again together once the home is ready
+  const on = (built ? seg(u, 4.65, 5.5) : 1 - seg(u, 0.12, 0.6)).toFixed(3); F.wins.forEach((w) => set(w, 'opacity', on));
   set(F.lit, 'opacity', (0.9 * seg(u, 5.3, 5.9)).toFixed(3));
 
   // Lines
@@ -108,31 +105,16 @@ function drawScene(s) {
   benefits.forEach((b, i) => b.classList.toggle('on', b.getBoundingClientRect().top < innerHeight * (0.9 - i * 0.03)));
 }
 
-/* ---------- Footer: a glow drifts across the sky, and windows come on as it gets near ---------- */
-const foot = $('[data-foot]'), glow = $('[data-glow]'), fhouse = $('.foot-house'), fwins = $$('[data-win]', foot).map((el) => ({ el, c: el.dataset.win.split(' ').map(Number), v: 0 }));
-function drawFoot(t) {
-  const f = foot.getBoundingClientRect();
-  if (f.top > innerHeight || f.bottom < 0) return false;
-  const r = fhouse.getBoundingClientRect(), G = drift(t, { left: 0, top: r.top + r.height * 0.2, width: innerWidth, height: r.height * 0.55 });
-  glow.style.transform = `translate3d(${G.x.toFixed(1)}px,${(G.y - f.top).toFixed(1)}px,0)`;
-  const reach = Math.max(230, r.width * 0.3);
-  for (const w of fwins) {
-    const d = Math.hypot(G.x - (r.left + w.c[0] * r.width), G.y - (r.top + w.c[1] * r.height)), goal = 1 - seg(d, reach * 0.3, reach);
-    w.v += (goal - w.v) * 0.1;
-    set(w.el, 'opacity', w.v.toFixed(3));
-  }
-  return true;
-}
+/* ---------- Footer: sky and windows slowly glow together when it comes into view ---------- */
+new IntersectionObserver(([e], io) => { if (e.isIntersecting) { e.target.classList.add('glowing'); io.disconnect(); } }, { threshold: 0.35 }).observe($('[data-foot]'));
 
 /* ---------- Frame loop: runs only while something is moving ---------- */
 let frame = 0;
-function tick(t) {
+function tick() {
   frame = 0;
   if (document.hidden) return;
-  let busy = drawFilm();
   scenes.forEach(drawScene);
-  busy = drawFoot(t) || busy;
-  if (busy) wake();
+  if (drawFilm()) wake();
 }
 function wake() { if (motion && !frame) frame = requestAnimationFrame(tick); }
 if (motion) {

@@ -44,9 +44,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .logo svg{width:clamp(180px,17vw,250px);height:auto}.logo{padding:.5rem 0;position:relative;z-index:2}
 .top nav{margin-left:auto;display:flex;gap:clamp(1.3rem,2.4vw,2.6rem)}
 .top nav a{position:relative;padding:.7rem 0;font-weight:600;font-size:.95rem;color:#dfe6e2;transition:color .3s,text-shadow .4s}
-.top nav a::after{content:"";position:absolute;left:50%;bottom:.15rem;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--light);box-shadow:0 0 14px 4px rgb(255 200 120/.75);opacity:0;transform:scale(0);transition:opacity .4s,transform .5s var(--ease)}
 .top nav a:hover,.top nav a[aria-current]{color:var(--light);text-shadow:0 0 22px rgb(255 205 130/.55)}
-.top nav a[aria-current]::after,.top nav a:hover::after{opacity:1;transform:none}
 .burger{display:none}
 
 /* The house: every layer shares one 3:2 frame */
@@ -99,16 +97,11 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .is-film .ticks{display:flex;position:absolute;z-index:3;left:var(--gut);bottom:clamp(1.6rem,5vh,3rem);gap:.6rem;opacity:0}
 .ticks i{width:58px;height:2px;background:rgb(255 255 255/.2);position:relative}
 .ticks i::after{content:"";position:absolute;inset:0;background:var(--light);box-shadow:0 0 16px 2px rgb(255 200 120/.8);transform:scaleX(var(--on,0));transform-origin:left;opacity:calc(var(--on,0)*4)}
-/* First sight: windows come on one by one */
-.motion .film .wins img{animation:flick 1s both}
-.motion .film .wins i:nth-child(1) img{animation-delay:.55s}.motion .film .wins i:nth-child(2) img{animation-delay:1.25s}
-.motion .film .wins i:nth-child(3) img{animation-delay:.9s}.motion .film .wins i:nth-child(4) img{animation-delay:1.1s}
-.motion .film .wins i:nth-child(5) img{animation-delay:1.5s}.motion .film .wins i:nth-child(6) img{animation-delay:.75s}
-.motion .film .wins i:nth-child(7) img{animation-delay:.35s}.motion .film .wins i:nth-child(8) img{animation-delay:.2s}
-.motion .film .wins i:nth-child(9) img{animation-delay:1.35s}
-@keyframes flick{0%{opacity:0}6%{opacity:.8}10%{opacity:.1}20%{opacity:.15}24%{opacity:1}30%{opacity:.45}42%,100%{opacity:1}}
-.motion .hero h1 span{animation:sign 1.5s .5s both}
-@keyframes sign{0%{color:#5d594f;text-shadow:none}12%{color:var(--light)}18%{color:#5d594f}40%{color:var(--light);text-shadow:0 0 120px rgb(255 190 95/1)}100%{color:var(--light);text-shadow:0 0 70px rgb(255 190 95/.6)}}
+/* First sight: every window slowly starts to glow, together */
+.motion .film .wins{animation:dawn 3.6s .3s cubic-bezier(.45,0,.3,1) both}
+@keyframes dawn{from{opacity:0}}
+.motion .hero h1 span{animation:sign 3.6s .3s cubic-bezier(.45,0,.3,1) both}
+@keyframes sign{from{color:#a39a86;text-shadow:0 0 0 transparent}}
 
 /* Words that switch on */
 .motion [data-words] span{display:inline-block;color:#77827d;transition:color .5s calc(var(--i)*.09s),text-shadow 1.2s calc(var(--i)*.09s)}
@@ -163,12 +156,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 /* Footer: light behind the house */
 .foot{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--black);padding:clamp(5rem,12vh,8rem) var(--gut) calc(1.4rem + env(safe-area-inset-bottom))}
 .sky{position:absolute;inset:0;overflow:hidden}
-.sky::before{content:"";position:absolute;inset:14% 0 0;background:radial-gradient(70% 60% at 56% 50%,rgb(38 145 119/.75),rgb(31 122 101/.3) 50%,transparent)}
-.glow{position:absolute;left:0;top:0;width:min(120vw,1500px);aspect-ratio:1.5;margin:calc(min(120vw,1500px)/-3) 0 0 calc(min(120vw,1500px)/-2);background:radial-gradient(closest-side,rgb(255 214 145/.95),rgb(240 170 80/.6) 16%,rgb(58 168 138/.5) 42%,rgb(31 122 101/.18) 70%,transparent);will-change:transform}
-html:not(.motion) .glow{left:58%;top:64%}
+.glow{position:absolute;inset:8% -10% 0;background:radial-gradient(75% 24% at 52% 62%,rgb(255 196 112/.8),transparent),radial-gradient(85% 58% at 52% 56%,rgb(46 160 132/.85),rgb(31 122 101/.4) 55%,transparent)}
+.motion .foot :is(.glow,.wins){opacity:0;transition:opacity 3.6s .2s cubic-bezier(.45,0,.3,1)}.motion .glowing :is(.glow,.wins){opacity:1}
 .foot .foot-house{top:auto;bottom:calc(var(--bw)*-.1);transform:translateX(-50%);-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
 .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--black) 4%,transparent 34%,transparent 84%,rgb(5 11 10/.9))}
-.motion .foot .wins i{opacity:0}
 .foot-top,.foot-end{position:relative;z-index:1}
 .foot-top{display:flex;justify-content:space-between;gap:2rem 4rem;flex-wrap:wrap}
 .foot-top p{color:var(--soft);max-width:26em;margin-top:.9rem}
@@ -197,9 +188,8 @@ html:not(.js) :is(.room-dark,.porch-dark){filter:brightness(.75)}
   .menu .burger i{transform:translateY(3.5px) rotate(45deg)}.menu .burger i+i{transform:translateY(-3.5px) rotate(-45deg)}
   .top nav{position:fixed;inset:0;z-index:1;margin:0;flex-direction:column;justify-content:center;gap:.4rem;padding:0 var(--gut);background:radial-gradient(90% 45% at 20% 100%,rgb(255 190 95/.34),rgb(31 122 101/.2) 50%,transparent),var(--black);visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s}
   .top nav a{font:500 clamp(3rem,15vw,4.4rem)/1 var(--serif);letter-spacing:-.02em;color:#5f6b66;padding:.5rem 0;align-self:flex-start}
-  .top nav a::after{left:auto;right:-20px;bottom:auto;top:50%}
   .menu .top nav{visibility:visible;opacity:1}
-  .menu .top nav a{color:var(--white);transition:color .15s;transition-delay:.25s}.menu .top nav a:nth-child(2){transition-delay:.38s}.menu .top nav a:nth-child(3){transition-delay:.5s}.menu .top nav a:nth-child(4){transition-delay:.62s}
+  .menu .top nav a{color:var(--white);transition:color .9s .1s}
   .menu .top nav a[aria-current]{color:var(--light)}
   .menu{overflow:hidden}
   html:not(.js) .top nav{position:static;visibility:visible;opacity:1;background:none;flex-direction:row}html:not(.js) .top nav a{font-size:1rem;color:var(--white)}
@@ -216,7 +206,7 @@ html:not(.js) :is(.room-dark,.porch-dark){filter:brightness(.75)}
   .grid{grid-template-columns:minmax(0,1fr);gap:1.3rem}
   .foot-end{flex-direction:column}.foot nav{gap:1.5rem;flex-wrap:wrap}
   .foot .foot-house{width:max(100vw,76vh);bottom:4.2rem;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent)}
-  .sky::before{inset:30% -30% 10%}.glow{width:900px;margin:-300px 0 0 -450px}
+  .glow{inset:24% -40% 8%}
 }
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(3rem,6vw,5rem)}h2{font-size:clamp(2.4rem,4.4vw,4rem)}h3{font-size:clamp(2.2rem,3.6vw,3.4rem)}}
 @media(min-width:1100px){.warm .house .lit{background-image:url(img/house-lit-2400.avif)}}
