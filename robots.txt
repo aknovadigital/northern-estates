@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aknovadigital.github.io/northern-estates/sitemap.xml
