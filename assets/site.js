@@ -41,12 +41,12 @@ $$('[data-words]').forEach((h) => {
    site  strength of the scaffolding */
 const SCENES = [
   { from: 0, name: 'hero', side: [0, 1.4], dim: [1, 1.2], up: [1, 1.2], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
-  { from: 0.35, name: 'head', side: [1, 1.6], dim: [0.75, 1.4], up: [1, 1.4], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
-  { from: 1.25, name: 's1', side: [1, 1.2], dim: [1, 0.8], up: [0, 1.8], draw: [1, 4.2, 0.3], plan: [1, 0.4], crane: [0, 0.8], site: [0, 0.6] },
-  { from: 2.25, name: 's2', side: [1, 1.2], dim: [1, 0.3], up: [0.52, 4, 1.4], draw: [1, 1.6], plan: [1, 0.4], crane: [1, 2.6], site: [1, 0.3] },
-  { from: 3.25, name: 's3', side: [1, 1.2], dim: [1, 0.3], up: [1, 2.6], draw: [1, 1], plan: [0, 1.4, 1.8], crane: [1, 0.6], site: [0, 1.2, 0.4] },
+  { from: 0.5, name: 'head', side: [1, 1.6], dim: [0.75, 1.4], up: [1, 1.4], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
+  { from: 1.5, name: 's1', side: [1, 1.2], dim: [1, 0.8], up: [0, 1.8], draw: [1, 4.2, 0.3], plan: [1, 0.4], crane: [0, 0.8], site: [0, 0.6] },
+  { from: 2.5, name: 's2', side: [1, 1.2], dim: [1, 0.3], up: [0.52, 4, 1.4], draw: [1, 1.6], plan: [1, 0.4], crane: [1, 2.6], site: [1, 0.3] },
+  { from: 3.5, name: 's3', side: [1, 1.2], dim: [1, 0.3], up: [1, 2.6], draw: [1, 1], plan: [0, 1.4, 1.8], crane: [1, 0.6], site: [0, 1.2, 0.4] },
 ];
-const BEAT = 0.85, BEATS = 4.3;
+const BEAT = 0.5, BEATS = SCENES.length - 1; // screens of page per scene
 const film = $('[data-film]');
 const F = { scene: -1, v: {} };
 if (motion) {
@@ -59,8 +59,7 @@ if (motion) {
 const layout = () => {
   if (!motion) return;
   F.h = F.view.offsetHeight; F.w = innerWidth; F.bw = F.house.offsetWidth; F.bh = F.house.offsetHeight;
-  film.style.height = `${(BEAT * BEATS + 1) * 100}vh`;
-  F.step = F.h * BEAT; $('[data-mark]').style.top = `${F.step * 0.75}px`;
+  F.step = Math.round(F.h * BEAT); film.style.height = `${F.step * BEATS + F.h}px`; $('[data-mark]').style.top = `${F.step}px`;
   // Stand the house on top of the opening words, whatever the screen
   const o = F.beats.hero.getBoundingClientRect().top, text = Math.min(...[...F.beats.hero.children].map((c) => c.getBoundingClientRect().top - o));
   // On phones it also shrinks to fit between the header and the words
@@ -126,6 +125,56 @@ if (motion) {
   addEventListener('load', () => setTimeout(warm, 1200)); addEventListener('scroll', warm, { once: true, passive: true });
 } else root.classList.add('warm');
 
+/* ---------- One scroll, one scene ----------
+   A wheel turn, swipe or key press inside the film moves exactly one scene, however strong it is.
+   Everywhere else on the page scrolling is left alone. */
+if (motion) {
+  // The zone runs from the top of the page to the top of the next section, so one scroll up from there comes back in
+  const end = () => film.offsetTop + F.step * (SCENES.length - 1), next = $('#about');
+  const step = (dir) => {
+    const past = scrollY > end() + 2, n = past ? (dir < 0 ? SCENES.length - 1 : SCENES.length) : Math.max(F.scene, 0) + dir;
+    if (n >= SCENES.length) next.scrollIntoView({ behavior: 'smooth' });
+    else scrollTo({ top: film.offsetTop + F.step * n, behavior: past ? 'smooth' : 'instant' });
+  };
+  const canStep = (dir) => {
+    if (root.classList.contains('menu')) return false;
+    if (scrollY <= end() + 2) return dir > 0 || F.scene > 0;
+    return dir < 0 ? scrollY <= next.offsetTop + 2 : scrollY < next.offsetTop - 2;
+  };
+
+  let last = 0, size = 0, stepped = -1e4;
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY) return;
+    const now = e.timeStamp, dir = Math.sign(e.deltaY), d = Math.abs(e.deltaY);
+    // Trackpads keep sending events after the fingers lift: only a pause or a fresh push counts as a new scroll
+    const fresh = now - last > 400 || (now - last > 160 && d >= size) || (now - stepped > 650 && d > size * 1.6 + 4);
+    const fading = d < size || d < 5;
+    last = now; size = d;
+    // Swallow what is left of the scroll that made the last step
+    if (now - stepped < 550 || (!fresh && (now - stepped < 1300 || (fading && now - stepped < 5000)))) { e.preventDefault(); return; }
+    if (!canStep(dir)) return;
+    e.preventDefault();
+    if (fresh) { stepped = now; step(dir); }
+  }, { passive: false });
+
+  let y0 = null, x0 = 0, used = false;
+  const area = $('#main');
+  area.addEventListener('touchstart', (e) => { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; x0 = e.touches[0].clientX; used = false; }, { passive: true });
+  area.addEventListener('touchmove', (e) => {
+    if (y0 === null || e.touches.length > 1 || !e.cancelable) return;
+    const dy = y0 - e.touches[0].clientY, dx = Math.abs(x0 - e.touches[0].clientX);
+    if (!used && (!dy || !canStep(Math.sign(dy)))) return;
+    e.preventDefault();
+    if (!used && Math.abs(dy) > 22 && Math.abs(dy) > dx) { used = true; step(Math.sign(dy)); }
+  }, { passive: false });
+
+  addEventListener('keydown', (e) => {
+    const dir = { ArrowDown: 1, PageDown: 1, ' ': e.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 }[e.key];
+    if (!dir || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, select, textarea, button') || !canStep(dir)) return;
+    e.preventDefault(); if (!e.repeat) step(dir);
+  });
+}
+
 const places = ['home', 'properties', 'about', 'contact'].map((id) => [document.getElementById(id), $(`#nav a[href="#${id}"]`)]);
 const onScroll = () => {
   top_.classList.toggle('solid', scrollY > innerHeight * 0.4);
@@ -138,7 +187,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 /* ---------- Enquiry form: the house lights up as it is filled in ---------- */
 const form = $('#enquiry-form'), porch = $('[data-porch]'), need = $$('[required]', form), status_ = $('.status', form);
 const fine = (el) => el.value.trim() !== '' && el.checkValidity();
-function progress() { porch.style.opacity = (need.filter(fine).length / need.length) * 0.78; need.forEach((el) => el.closest('.field').classList.toggle('done', fine(el))); }
+function progress() { porch.style.opacity = (need.filter(fine).length / need.length) * 0.95; need.forEach((el) => el.closest('.field').classList.toggle('done', fine(el))); }
 const mark = (el) => {
   const box = el.closest('.field'), ok = fine(el); let e = $('.err', box);
   if (ok) { e?.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return true; }
