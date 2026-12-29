@@ -1,22 +1,25 @@
 # Northern Estates
 
-Website for Northern Estates, Mohali. It is a static site hosted on GitHub Pages.
+One page, plain HTML, CSS and JavaScript. No build step. GitHub Pages serves the files as they are.
 
-The HTML in the repository root is **generated**. Edit the files in `site/`, then rebuild.
+- `index.html`: all the text
+- `assets/site.css`: the look
+- `assets/site.js`: the light, the scroll film and the enquiry form
 
-| To change | Edit |
-| --- | --- |
-| Phone, WhatsApp, email, address, domain | `site/config.mjs` |
-| Page text | `site/lib/content.mjs` (services, areas, guides), `site/lib/pages.mjs` (layouts) |
-| Styles and behaviour | `site/assets/` |
-| Photographs | `site/data/stock.json`, then `npm run images` |
-| Testimonials (real ones only) | `site/data/testimonials.json`: `[{ "quote": "", "name": "", "detail": "" }]` |
+## Connect the enquiry form
 
-```bash
-npm install
-npm run build     # generate the site
-npm run check     # links, metadata, structured data, sitemap
-npm run preview   # http://localhost:4173/northern-estates/
-```
+Set `WHATSAPP` on the first lines of `assets/site.js` to the business number, digits only with the country code (`91XXXXXXXXXX`). The form then opens WhatsApp with the enquiry filled in. Until it is set, the form tells visitors that nothing has been sent.
 
-See [REDESIGN_REPORT.md](REDESIGN_REPORT.md) for the redesign notes.
+After editing the CSS or JS, raise the `?v=` number in `index.html` so browsers fetch the new file.
+
+## Preview
+
+From the folder above this one:
+
+    python3 -m http.server 4173
+
+Then open http://localhost:4173/northern-estates/
+
+## Photographs
+
+From Unsplash, under the Unsplash licence: `1600585154340` (the house), `1600566753086` (living room, already used on the old site) and `1600585154526` (front door, contact section). The night, window and silhouette versions were made from them.
