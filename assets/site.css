@@ -222,8 +222,10 @@ html:not(.js) .room-dark{filter:brightness(.75)}html:not(.js) .porch-on{opacity:
   .quick a+a{background:var(--gold);color:#14100a;box-shadow:0 0 26px rgb(255 200 120/.35),0 6px 22px rgb(0 0 0/.5)}.quick svg{width:23px;height:23px}
   .quick:is(.away,.typing),.menu .quick{opacity:0;visibility:hidden;transform:translateY(12px)}
   .hero-side ul{padding-right:7.4rem}.form{padding-bottom:7rem}
-  .foot{padding-top:6.5rem}
-  .sky img{object-position:38% 60%}.sky::after{background:linear-gradient(var(--black) 34%,rgb(5 11 10/.66) 50%,transparent 68%,transparent 76%,var(--black) 96%)}
+  .foot{padding-top:5.4rem}
+  .foot{min-height:max(100vh,710px);min-height:max(100svh,710px)}
+  .sky{top:auto;height:calc(100% - 322px)}.sky img{object-position:8% 50%}
+  .sky::after{background:linear-gradient(var(--black),rgb(5 11 10/.45) 14%,transparent 32%,transparent 72%,var(--black) 97%)}
 }
 @media(max-width:760px) and (max-height:700px){.hero{gap:.8rem;padding-bottom:1.1rem}.hero h1{font-size:clamp(2.7rem,12vw,3.4rem)}.hero .kicker{margin-bottom:.6rem}.hero-side>p{margin-bottom:.8rem;font-size:.96rem}.hero .btn{min-height:50px}.hero-side ul{margin-top:.6rem}}
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(3rem,6vw,5rem)}h2{font-size:clamp(2.4rem,4.4vw,4rem)}h3{font-size:clamp(2.2rem,3.6vw,3.4rem)}}
