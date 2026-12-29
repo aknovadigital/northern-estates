@@ -4,12 +4,12 @@ Branch: `redesign/mohali-premium-v2`. Nothing was pushed to `main` and nothing w
 
 ## What it is
 
-One page with only the text from the `main` site: opening, three property stages, about, enquiry form, footer. The earlier multi-page version, with its extra pages and copy, is gone from this branch.
+One page with the text from the `main` site plus a Plots & Lands section: opening, three property stages, plots and lands, about, enquiry form, footer. The earlier multi-page version, with its extra pages and copy, is gone from this branch.
 
 The design idea is one house at night, lit as the visitor scrolls.
 
 1. **Opening.** Every window slowly starts to glow, together.
-2. **Three stages.** One scroll or swipe moves one section, and each stage then plays its own animation without further scrolling. The same house is drawn as a glowing plan (Pre-Launch), raised from the ground behind scaffolding and a crane (Under-Construction), and lit again (Ready-to-Move).
+2. **Property options.** One scroll or swipe moves one section, and each stage then plays its own animation without further scrolling. The same house is drawn as a glowing plan (Pre-Launch), raised from the ground behind scaffolding and a crane (Under-Construction), and lit again (Ready-to-Move). The last option, Plots & Lands, moves to open land, where glowing plot boundaries draw themselves.
 3. **About.** A dark living room that slowly lights up by itself once it is in view.
 4. **Enquiry.** Another home, at its front door, gets brighter with each required field completed.
 5. **Footer.** A different home, a courtyard villa at night. All its lights slowly come on together when it comes into view. It holds the phone number with Call and WhatsApp buttons. Phones also have small Call and WhatsApp buttons on every section.
@@ -33,5 +33,6 @@ The lights glow on their own timing. Nothing follows the cursor and nothing stop
 
 - The page title is "Property Dealer in Mohali | Northern Estates", from the brief.
 - The repeated menu in the footer and the AKNOVA Digital credit were removed on request.
+- Plots & Lands was added on request. Its description and link text are new and should be confirmed with the client.
 - The form's developer note ("Please connect a lead destination…") was left out.
 - Form error and status messages, and the 404 page, are new.

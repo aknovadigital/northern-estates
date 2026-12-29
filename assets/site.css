@@ -56,6 +56,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .lines{fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .lines .core{stroke:#ffe3b0;stroke-width:1.7}.lines .halo{stroke:#ffb95a;stroke-width:9;stroke-opacity:.13}
 .lines path{stroke-dasharray:1;stroke-dashoffset:1}
+.land{background-size:cover;opacity:0}.warm .land{background-image:url(img/land-1200.avif)}
+.plots{overflow:hidden}.plots .core{stroke-width:2.4}.plots .halo{stroke-width:12;stroke-opacity:.16}.plots .mine{fill:rgb(255 196 104/.34);stroke:none}
 .scaffold .core{stroke:#a9c9dc;stroke-width:1.5}.scaffold .halo{stroke:#6fa5c4;stroke-opacity:.14}
 .scaffold circle{fill:#ff7a59;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.15}}
@@ -64,7 +66,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .house>.edge{inset:-3px;width:auto;height:auto}
 .edge-s{background:linear-gradient(90deg,var(--black) 1%,rgb(5 11 10/.8) 12%,transparent 34%,transparent 86%,var(--black) 99%),linear-gradient(var(--black),transparent 20%);opacity:0}
 .scan{height:2px!important;inset:0 6% auto!important;width:auto!important;background:linear-gradient(90deg,transparent,var(--light) 20%,#fff 50%,var(--light) 80%,transparent);box-shadow:0 0 60px 14px rgb(255 190 95/.5);opacity:0}
-.lines,.scaffold,.lit,.scan{display:none}
+.lines,.scaffold,.lit,.scan,.land{display:none}
 
 /* Film, still version (no script or reduced motion) */
 .film{position:relative}
@@ -85,7 +87,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 /* Film, moving */
 .is-film .view{position:sticky;top:0;height:100vh;height:100svh}
 .is-film .house{top:50%;transform:translate(-50%,-50%);will-change:transform}
-.is-film .film :is(.lines,.lit,.scan){display:block}
+.is-film .film :is(.lines,.lit,.scan,.land){display:block}
 .is-film .night{-webkit-mask-image:linear-gradient(transparent var(--cut,-8%),#000 calc(var(--cut,-8%) + 6%));mask-image:linear-gradient(transparent var(--cut,-8%),#000 calc(var(--cut,-8%) + 6%))}
 /* Lights go out quickly and come back slowly, all together, once the home is finished */
 .is-film .film .wins img{opacity:0;transition:opacity .7s}
@@ -104,7 +106,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .is-film .opening h2{text-shadow:0 0 50px var(--black),0 0 20px var(--black)}
 .is-film .stage{width:min(38vw,40rem);padding:0 0 0 var(--gut);translate:0 -50%}
 .is-film .ticks{display:flex;position:absolute;z-index:3;left:var(--gut);bottom:clamp(1.6rem,5vh,3rem);gap:.6rem;opacity:0;transition:opacity .6s}
-.is-film :is([data-scene=s1],[data-scene=s2],[data-scene=s3]) .ticks{opacity:1}
+.is-film :is([data-scene=s1],[data-scene=s2],[data-scene=s3],[data-scene=s4]) .ticks{opacity:1}
 .ticks i{width:58px;height:2px;background:rgb(255 255 255/.2);position:relative}
 .ticks i::after{content:"";position:absolute;inset:0;background:var(--light);box-shadow:0 0 16px 2px rgb(255 200 120/.8);transform:scaleX(0);transform-origin:left;opacity:0;transition:transform .5s,opacity .5s}
 .ticks .on::after{transform:none;opacity:1;transition:transform 4.5s .3s cubic-bezier(.45,0,.3,1),opacity .4s .3s}
@@ -179,7 +181,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .foot-end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3rem 2rem;font-size:.88rem;color:#c3cec9}
 
 /* Still version: stages side by side */
-@media(min-width:900px){html:not(.is-film) .view{display:grid;grid-template-columns:repeat(3,1fr)}html:not(.is-film) :is(.hero,.opening){grid-column:1/-1}html:not(.is-film) .stage{padding-right:1.5rem}html:not(.is-film) .stage h3{font-size:clamp(2.2rem,3.2vw,3.2rem)}}
+@media(min-width:900px){html:not(.is-film) .view{display:grid;grid-template-columns:repeat(2,1fr)}html:not(.is-film) :is(.hero,.opening){grid-column:1/-1}html:not(.is-film) .stage{padding-right:1.5rem}html:not(.is-film) .stage h3{font-size:clamp(2.2rem,3.2vw,3.2rem)}}
 html:not(.js) .room-dark{filter:brightness(.75)}html:not(.js) .porch-on{opacity:.8}
 @media(max-width:1100px) and (min-width:761px){.hero{grid-template-columns:minmax(0,1fr);gap:1.4rem;align-content:end}.hero h1{font-size:clamp(3.6rem,8.4vw,5.6rem)}.hero-side>p{max-width:36em}}
 @media(max-width:1000px){.top nav{gap:1.2rem}.is-film .stage{width:44vw}.is-film .opening{width:70vw}}
@@ -212,7 +214,7 @@ html:not(.js) .room-dark{filter:brightness(.75)}html:not(.js) .porch-on{opacity:
   .hero .btn{flex:1;padding-inline:.8rem;white-space:nowrap}
   .shade{background:linear-gradient(0deg,var(--black) 30%,rgb(5 11 10/.7) 48%,transparent 66%)}
   .is-film .beat:not(.hero){top:auto;bottom:clamp(4.4rem,11svh,6.5rem);translate:none;width:100%;padding-inline:var(--gut)}
-  .stage>p:not(.kicker){margin:1rem 0 .7rem}
+  .stage>p:not(.kicker){margin:1rem 0 .7rem}.ticks i{width:42px}
   .opening>p:last-child{margin-top:1rem}
   .grid{grid-template-columns:minmax(0,1fr);gap:1.3rem}
   .foot-end{flex-direction:column}
@@ -229,5 +231,5 @@ html:not(.js) .room-dark{filter:brightness(.75)}html:not(.js) .porch-on{opacity:
 }
 @media(max-width:760px) and (max-height:700px){.hero{gap:.8rem;padding-bottom:1.1rem}.hero h1{font-size:clamp(2.7rem,12vw,3.4rem)}.hero .kicker{margin-bottom:.6rem}.hero-side>p{margin-bottom:.8rem;font-size:.96rem}.hero .btn{min-height:50px}.hero-side ul{margin-top:.6rem}}
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(3rem,6vw,5rem)}h2{font-size:clamp(2.4rem,4.4vw,4rem)}h3{font-size:clamp(2.2rem,3.6vw,3.4rem)}}
-@media(min-width:1100px){.warm .house .lit{background-image:url(img/house-lit-2400.avif)}}
+@media(min-width:1100px){.warm .land{background-image:url(img/land-2100.avif)}.warm .house .lit{background-image:url(img/house-lit-2400.avif)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

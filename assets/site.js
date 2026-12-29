@@ -53,23 +53,24 @@ $$('[data-words]').forEach((h) => {
    side  0 = full screen, 1 = beside the words     dim   how bright the night photo is
    up    how much of the photo stands              draw  the glowing plan
    plan  strength of the plan                      crane scaffolding and crane, drawn
-   site  strength of the scaffolding */
+   site  strength of the scaffolding               land  the open field, plots its glowing boundaries */
 const SCENES = [
-  { from: 0, name: 'hero', side: [0, 1.4], dim: [1, 1.2], up: [1, 1.2], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
-  { from: 0.5, name: 'head', side: [1, 1.6], dim: [0.75, 1.4], up: [1, 1.4], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
-  { from: 1.5, name: 's1', side: [1, 1.2], dim: [1, 0.8], up: [0, 1.8], draw: [1, 4.2, 0.3], plan: [1, 0.4], crane: [0, 0.8], site: [0, 0.6] },
-  { from: 2.5, name: 's2', side: [1, 1.2], dim: [1, 0.3], up: [0.52, 4, 1.4], draw: [1, 1.6], plan: [1, 0.4], crane: [1, 2.6], site: [1, 0.3] },
-  { from: 3.5, name: 's3', side: [1, 1.2], dim: [1, 0.3], up: [1, 2.6], draw: [1, 1], plan: [0, 1.4, 1.8], crane: [1, 0.6], site: [0, 1.2, 0.4] },
+  { from: 0, name: 'hero', side: [0, 1.4], dim: [1, 1.2], up: [1, 1.2], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5], land: [0, 0.7], plots: [0, 0.6] },
+  { from: 0.5, name: 'head', side: [1, 1.6], dim: [0.75, 1.4], up: [1, 1.4], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5], land: [0, 0.7], plots: [0, 0.6] },
+  { from: 1.5, name: 's1', side: [1, 1.2], dim: [1, 0.8], up: [0, 1.8], draw: [1, 4.2, 0.3], plan: [1, 0.4], crane: [0, 0.8], site: [0, 0.6], land: [0, 0.7], plots: [0, 0.6] },
+  { from: 2.5, name: 's2', side: [1, 1.2], dim: [1, 0.3], up: [0.52, 4, 1.4], draw: [1, 1.6], plan: [1, 0.4], crane: [1, 2.6], site: [1, 0.3], land: [0, 0.7], plots: [0, 0.6] },
+  { from: 3.5, name: 's3', side: [1, 1.2], dim: [1, 0.3], up: [1, 2.6], draw: [1, 1], plan: [0, 1.4, 1.8], crane: [1, 0.6], site: [0, 1.2, 0.4], land: [0, 0.7], plots: [0, 0.6] },
+  { from: 4.5, name: 's4', side: [1, 1.2], dim: [0, 1.2], up: [1, 1], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5], land: [1, 1.8, 0.2], plots: [1, 4.4, 1] },
 ];
 const BEAT = 0.5, BEATS = SCENES.length - 1; // screens of page per scene
 const film = $('[data-film]');
 const F = { scene: -1, v: {} };
 if (motion) {
   root.classList.add('is-film');
-  for (const k of ['view', 'house', 'night', 'lines', 'scaffold', 'scan', 'edge', 'shade', 'ticks']) F[k] = $(`[data-${k}]`, film);
+  for (const k of ['view', 'house', 'night', 'lines', 'scaffold', 'scan', 'edge', 'shade', 'ticks', 'land', 'plots', 'mine']) F[k] = $(`[data-${k}]`, film);
   F.beats = {}; $$('[data-beat]', film).forEach((b) => { F.beats[b.dataset.beat] = b; });
   F.draw = (svg) => [$$('.halo path', svg), $$('.core path', svg)];
-  F.l = F.draw(F.lines); F.s = F.draw(F.scaffold);
+  F.l = F.draw(F.lines); F.s = F.draw(F.scaffold); F.p = F.draw(F.plots);
 }
 const layout = () => {
   if (!motion) return;
@@ -101,7 +102,7 @@ function drawFilm(now) {
   if (r.bottom < 0 || r.top > F.h) return false;
   let busy = false;
   for (const v of Object.values(F.v)) { const p = seg(now, v.t, v.t + v.dur); v.now = mix(v.a, v.to, p); if (p < 1) busy = true; }
-  const { side, dim, up, draw, plan, crane, site } = Object.fromEntries(Object.entries(F.v).map(([k, v]) => [k, v.now]));
+  const { side, dim, up, draw, plan, crane, site, land, plots } = Object.fromEntries(Object.entries(F.v).map(([k, v]) => [k, v.now]));
   const m = small.matches, s = mix(F.heroS, m ? 0.52 : 0.78, side), x = mix(0, m ? 0 : 0.17 * F.w, side), y = mix(F.heroY, m ? -0.2 * F.h : 0, side);
   set(F.house, 'transform', `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`);
   set(F.edge, 'opacity', side.toFixed(3));
@@ -113,6 +114,8 @@ function drawFilm(now) {
   set(F.scan, 'opacity', (clamp(up * 12) * clamp((1 - up) * 12)).toFixed(3));
   drawTo(F.l, draw); set(F.lines, 'opacity', plan.toFixed(3));
   drawTo(F.s, crane); set(F.scaffold, 'opacity', site.toFixed(3));
+  set(F.land, 'opacity', land.toFixed(3));
+  drawTo(F.p, plots); set(F.plots, 'opacity', clamp(plots * 8).toFixed(3)); set(F.mine, 'opacity', seg(plots, 0.7, 1).toFixed(3));
   return busy;
 }
 
