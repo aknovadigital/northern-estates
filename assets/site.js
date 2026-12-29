@@ -195,7 +195,7 @@ $$('.btn').forEach((b) => b.addEventListener('pointermove', (e) => { const r = b
 /* ---------- Enquiry form: the house lights up as it is filled in ---------- */
 const form = $('#enquiry-form'), porch = $('[data-porch]'), need = $$('[required]', form), status_ = $('.status', form);
 const fine = (el) => el.value.trim() !== '' && el.checkValidity();
-function progress() { porch.style.opacity = (need.filter(fine).length / need.length) * 0.95; need.forEach((el) => el.closest('.field').classList.toggle('done', fine(el))); }
+function progress() { porch.style.opacity = (need.filter(fine).length / need.length) * 0.78; need.forEach((el) => el.closest('.field').classList.toggle('done', fine(el))); }
 const mark = (el) => {
   const box = el.closest('.field'), ok = fine(el); let e = $('.err', box);
   if (ok) { e?.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return true; }
