@@ -12,7 +12,7 @@ The design idea is one house at night, lit as the visitor scrolls.
 2. **Three stages.** One scroll or swipe moves one section, and each stage then plays its own animation without further scrolling. The same house is drawn as a glowing plan (Pre-Launch), raised from the ground behind scaffolding and a crane (Under-Construction), and lit again (Ready-to-Move).
 3. **About.** A dark living room that slowly lights up by itself once it is in view.
 4. **Enquiry.** Another home, at its front door, gets brighter with each required field completed.
-5. **Footer.** A different home, a courtyard villa at night. All its lights slowly come on together when it comes into view.
+5. **Footer.** A different home, a courtyard villa at night. All its lights slowly come on together when it comes into view. It holds the phone number with Call and WhatsApp buttons. Phones also have small Call and WhatsApp buttons on every section.
 
 The lights glow on their own timing. Nothing follows the cursor and nothing stops when scrolling stops. With reduced motion, or without JavaScript, everything is shown as a still page.
 
@@ -26,11 +26,12 @@ The lights glow on their own timing. Nothing follows the cursor and nothing stop
 
 ## Still needed
 
-- **WhatsApp number.** The form cannot deliver enquiries until it is set in `assets/site.js`. Until then it says that nothing has been sent.
+- **Phone number.** Set `PHONE` in `assets/site.js`. Until then the Call and WhatsApp buttons say it has not been added, and the form says nothing has been sent.
 - **Domain.** Search and sharing tags use the current github.io address. Change them in `index.html`, `robots.txt` and `sitemap.xml` if a domain is added.
 
 ## Differences from `main`'s text
 
 - The page title is "Property Dealer in Mohali | Northern Estates", from the brief.
+- The repeated menu in the footer and the AKNOVA Digital credit were removed on request.
 - The form's developer note ("Please connect a lead destination…") was left out.
 - Form error and status messages, and the 404 page, are new.

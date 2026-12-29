@@ -1,7 +1,10 @@
 /* Northern Estates
-   WHATSAPP: digits only with country code, e.g. '91XXXXXXXXXX'.
-   While it is empty the form says plainly that nothing has been sent. */
-const WHATSAPP = '';
+   PHONE: the business number, digits only with country code, e.g. '91XXXXXXXXXX'.
+   It switches on every Call and WhatsApp button and the enquiry form.
+   While it is empty, they say plainly that the number has not been added.
+   WHATSAPP: change only if WhatsApp uses a different number. */
+const PHONE = '';
+const WHATSAPP = PHONE;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -15,6 +18,18 @@ const mix = (a, b, t) => a + (b - a) * t;
 const set = (el, k, v) => { if (el['_' + k] !== v) { el['_' + k] = v; el.style.setProperty(k, v); } };
 
 $('#year').textContent = new Date().getFullYear();
+
+/* ---------- Call and WhatsApp ---------- */
+const toast = $('[data-toast]'); let toastTimer;
+const missing = (e) => { e.preventDefault(); e.stopPropagation(); toast.textContent = 'Phone number not added yet'; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 2600); };
+$$('[data-call]').forEach((a) => { if (PHONE) a.href = `tel:+${PHONE}`; else a.addEventListener('click', missing); });
+$$('[data-wa]').forEach((a) => { if (WHATSAPP) { a.href = `https://wa.me/${WHATSAPP}`; a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', missing); });
+if (PHONE) $('[data-number]').textContent = `+${PHONE}`.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2');
+// The small phone buttons step aside in the footer, which has its own, and while someone is typing
+const quick = $('[data-quick]');
+new IntersectionObserver(([e]) => quick.classList.toggle('away', e.isIntersecting), { threshold: 0.45 }).observe($('.foot'));
+$('#enquiry-form').addEventListener('focusin', (e) => quick.classList.toggle('typing', e.target.matches('input, textarea')));
+$('#enquiry-form').addEventListener('focusout', () => quick.classList.remove('typing'));
 
 /* ---------- Navigation ---------- */
 const top_ = $('[data-top]'), burger = $('.burger'), nav = $('#nav');
