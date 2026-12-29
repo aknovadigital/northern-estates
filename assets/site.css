@@ -87,20 +87,27 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .is-film .house{top:50%;transform:translate(-50%,-50%);will-change:transform}
 .is-film .film :is(.lines,.lit,.scan){display:block}
 .is-film .night{-webkit-mask-image:linear-gradient(transparent var(--cut,-8%),#000 calc(var(--cut,-8%) + 6%));mask-image:linear-gradient(transparent var(--cut,-8%),#000 calc(var(--cut,-8%) + 6%))}
-/* Lights go out quickly and come back slowly, all together */
-.is-film .film .wins img{transition:opacity 3.6s cubic-bezier(.45,0,.3,1)}
-.is-film .lights-off .wins img{opacity:0;transition-duration:.7s}
+/* Lights go out quickly and come back slowly, all together, once the home is finished */
+.is-film .film .wins img{opacity:0;transition:opacity .7s}
+.is-film [data-scene=hero] .wins img{opacity:1;transition:opacity 3.6s cubic-bezier(.45,0,.3,1)}
+.is-film [data-scene=s3] .wins img{opacity:1;transition:opacity 3.6s 2.1s cubic-bezier(.45,0,.3,1)}
 .is-film .film .lit{opacity:0;transition:opacity .5s}
-.is-film .home-ready .lit{opacity:.9;transition:opacity 3.6s 1.4s cubic-bezier(.45,0,.3,1)}
+.is-film [data-scene=s3] .lit{opacity:.9;transition:opacity 3.6s 3.6s cubic-bezier(.45,0,.3,1)}
+/* Words of each scene */
+.is-film .beat{opacity:0;visibility:hidden;transform:translate3d(0,-24px,0);transition:opacity .4s,transform .4s,visibility .4s}
+.is-film .beat.on{opacity:1;visibility:visible;transform:none;transition:opacity 1s .4s,transform 1.1s .4s var(--ease),visibility 0s .4s}
+.is-film .hero.on{transition-delay:.2s}
 .is-film .beat{position:absolute;inset:0}
 .is-film .hero{min-height:0}
-.is-film .beat:not(.hero){inset:auto auto auto 0;top:50%;visibility:hidden;opacity:0}
+.is-film .beat:not(.hero){inset:auto auto auto 0;top:50%}
 .is-film .opening{width:min(56vw,60rem);padding:0 0 0 var(--gut);translate:0 -50%}
 .is-film .opening h2{text-shadow:0 0 50px var(--black),0 0 20px var(--black)}
 .is-film .stage{width:min(38vw,40rem);padding:0 0 0 var(--gut);translate:0 -50%}
-.is-film .ticks{display:flex;position:absolute;z-index:3;left:var(--gut);bottom:clamp(1.6rem,5vh,3rem);gap:.6rem;opacity:0}
+.is-film .ticks{display:flex;position:absolute;z-index:3;left:var(--gut);bottom:clamp(1.6rem,5vh,3rem);gap:.6rem;opacity:0;transition:opacity .6s}
+.is-film :is([data-scene=s1],[data-scene=s2],[data-scene=s3]) .ticks{opacity:1}
 .ticks i{width:58px;height:2px;background:rgb(255 255 255/.2);position:relative}
-.ticks i::after{content:"";position:absolute;inset:0;background:var(--light);box-shadow:0 0 16px 2px rgb(255 200 120/.8);transform:scaleX(var(--on,0));transform-origin:left;opacity:calc(var(--on,0)*4)}
+.ticks i::after{content:"";position:absolute;inset:0;background:var(--light);box-shadow:0 0 16px 2px rgb(255 200 120/.8);transform:scaleX(0);transform-origin:left;opacity:0;transition:transform .5s,opacity .5s}
+.ticks .on::after{transform:none;opacity:1;transition:transform 4.5s .3s cubic-bezier(.45,0,.3,1),opacity .4s .3s}
 /* First sight: every window slowly starts to glow, together */
 .motion .film .wins{animation:dawn 3.6s .3s cubic-bezier(.45,0,.3,1) both}
 @keyframes dawn{from{opacity:0}}

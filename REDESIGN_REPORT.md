@@ -9,12 +9,12 @@ One page with only the text from the `main` site: opening, three property stages
 The design idea is one house at night, lit as the visitor scrolls.
 
 1. **Opening.** Every window slowly starts to glow, together.
-2. **Three stages.** Scrolling turns the lights off, then the same house is drawn as a glowing plan (Pre-Launch), built from the ground up behind scaffolding and a crane (Under-Construction), and lit again (Ready-to-Move).
+2. **Three stages.** Each stage plays its own animation when it is reached, without further scrolling. The same house is drawn as a glowing plan (Pre-Launch), raised from the ground behind scaffolding and a crane (Under-Construction), and lit again (Ready-to-Move).
 3. **About.** A dark living room that slowly lights up by itself once it is in view.
 4. **Enquiry.** The house gets brighter with each required field completed.
 5. **Footer.** A silhouette against a night-blue sky. The sky and all the windows slowly glow together when it comes into view.
 
-The lights glow on their own timing. Nothing follows the cursor or the amount of scrolling. With reduced motion, or without JavaScript, everything is shown as a still page.
+The lights glow on their own timing. Nothing follows the cursor and nothing stops when scrolling stops. With reduced motion, or without JavaScript, everything is shown as a still page.
 
 ## Checks, run locally on 29 December 2026
 

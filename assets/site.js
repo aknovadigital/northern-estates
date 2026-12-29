@@ -32,22 +32,35 @@ $$('[data-words]').forEach((h) => {
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { h.classList.add('on'); io.disconnect(); } }, { rootMargin: '0px 0px -22% 0px' }).observe(h);
 });
 
-/* ---------- The film: lit home, then drawn, built and lit again ---------- */
+/* ---------- The film ----------
+   Scrolling only decides which scene is showing. Each scene then plays to its end by itself.
+   Every value is [target, seconds, delay]:
+   side  0 = full screen, 1 = beside the words     dim   how bright the night photo is
+   up    how much of the photo stands              draw  the glowing plan
+   plan  strength of the plan                      crane scaffolding and crane, drawn
+   site  strength of the scaffolding */
+const SCENES = [
+  { from: 0, name: 'hero', side: [0, 1.4], dim: [1, 1.2], up: [1, 1.2], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
+  { from: 0.35, name: 'head', side: [1, 1.6], dim: [0.75, 1.4], up: [1, 1.4], draw: [0, 0.8], plan: [0, 0.6], crane: [0, 0.6], site: [0, 0.5] },
+  { from: 1.25, name: 's1', side: [1, 1.2], dim: [1, 0.8], up: [0, 1.8], draw: [1, 4.2, 0.3], plan: [1, 0.4], crane: [0, 0.8], site: [0, 0.6] },
+  { from: 2.25, name: 's2', side: [1, 1.2], dim: [1, 0.3], up: [0.52, 4, 1.4], draw: [1, 1.6], plan: [1, 0.4], crane: [1, 2.6], site: [1, 0.3] },
+  { from: 3.25, name: 's3', side: [1, 1.2], dim: [1, 0.3], up: [1, 2.6], draw: [1, 1], plan: [0, 1.4, 1.8], crane: [1, 0.6], site: [0, 1.2, 0.4] },
+];
+const BEAT = 0.85, BEATS = 4.3;
 const film = $('[data-film]');
-const F = {};
+const F = { scene: -1, v: {} };
 if (motion) {
   root.classList.add('is-film');
-  for (const k of ['view', 'house', 'night', 'lit', 'lines', 'scaffold', 'scan', 'edge', 'shade', 'ticks']) F[k] = $(`[data-${k}]`, film);
-  F.wins = $$('[data-win]', film); F.beats = {}; $$('[data-beat]', film).forEach((b) => { F.beats[b.dataset.beat] = b; });
+  for (const k of ['view', 'house', 'night', 'lines', 'scaffold', 'scan', 'edge', 'shade', 'ticks']) F[k] = $(`[data-${k}]`, film);
+  F.beats = {}; $$('[data-beat]', film).forEach((b) => { F.beats[b.dataset.beat] = b; });
   F.draw = (svg) => [$$('.halo path', svg), $$('.core path', svg)];
-  F.l = F.draw(F.lines); F.s = F.draw(F.scaffold); F.u = 0;
+  F.l = F.draw(F.lines); F.s = F.draw(F.scaffold);
 }
-const BEAT = 0.85, BEATS = 6.2;
 const layout = () => {
   if (!motion) return;
   F.h = F.view.offsetHeight; F.w = innerWidth; F.bw = F.house.offsetWidth; F.bh = F.house.offsetHeight;
   film.style.height = `${(BEAT * BEATS + 1) * 100}vh`;
-  F.step = F.h * BEAT; $('[data-mark]').style.top = `${F.step * 1.35}px`;
+  F.step = F.h * BEAT; $('[data-mark]').style.top = `${F.step * 0.75}px`;
   // Stand the house on top of the opening words, whatever the screen
   const o = F.beats.hero.getBoundingClientRect().top, text = Math.min(...[...F.beats.hero.children].map((c) => c.getBoundingClientRect().top - o));
   // On phones it also shrinks to fit between the header and the words
@@ -55,45 +68,38 @@ const layout = () => {
   F.heroY = small.matches ? text - F.h / 2 - 0.285 * F.bh * F.heroS : clamp(text - F.h / 2 - 0.265 * F.bh, -0.34 * F.bh, (F.bh - F.h) / 2);
 };
 const drawTo = ([halo, core], d) => core.forEach((p, i) => { const s = (i / core.length) * 0.62, v = (1 - clamp((d - s) / 0.38)).toFixed(3); if (p._d !== v) { p._d = v; for (const e of [p, halo[i]]) { e.style.strokeDashoffset = v; e.style.visibility = v === '1.000' ? 'hidden' : 'visible'; } } });
-const beat = (el, o, y = 0) => { set(el, 'opacity', o.toFixed(3)); set(el, 'visibility', o > 0.01 ? 'visible' : 'hidden'); set(el, 'transform', `translate3d(0,${y.toFixed(1)}px,0)`); };
-
-function drawFilm() {
-  const r = film.getBoundingClientRect();
+// Start every value on its way to the scene's target, from wherever it is now
+function play(n, now) {
+  const first = F.scene < 0; F.scene = n; film.dataset.scene = SCENES[n].name;
+  for (const [k, a] of Object.entries(SCENES[n])) {
+    if (!Array.isArray(a)) continue;
+    const [to, dur, wait = 0] = a, v = F.v[k];
+    if (first) F.v[k] = { now: to, a: to, to, t: 0, dur: 1 };
+    else if (v.to !== to) F.v[k] = { now: v.now, a: v.now, to, t: now + wait * 1000, dur: dur * 1000 };
+  }
+  for (const [k, el] of Object.entries(F.beats)) el.classList.toggle('on', k === SCENES[n].name);
+  [...F.ticks.children].forEach((i, x) => i.classList.toggle('on', n >= x + 2));
+}
+function drawFilm(now) {
+  const r = film.getBoundingClientRect(), u = clamp(-r.top / F.step, 0, BEATS);
+  let n = 0; SCENES.forEach((s, i) => { if (u >= s.from) n = i; });
+  if (n !== F.scene) play(n, now);
   if (r.bottom < 0 || r.top > F.h) return false;
-  const goal = clamp(-r.top / F.step, 0, BEATS), gap = goal - F.u;
-  F.u = Math.abs(gap) < 0.0008 ? goal : F.u + gap * 0.13;
-  const u = F.u, m = small.matches, B = F.beats;
-
-  // Where the house stands: full screen at first, then beside the words (above them on phones)
-  const k = seg(u, 0.35, 1.25), heroY = F.heroY;
-  const s = mix(F.heroS * (1 + (m ? 0 : 0.03) * (1 - seg(u, 0, 0.5))), m ? 0.52 : 0.78, k), x = mix(0, m ? 0 : 0.17 * F.w, k), y = mix(heroY, m ? -0.2 * F.h : 0, k);
+  let busy = false;
+  for (const v of Object.values(F.v)) { const p = seg(now, v.t, v.t + v.dur); v.now = mix(v.a, v.to, p); if (p < 1) busy = true; }
+  const { side, dim, up, draw, plan, crane, site } = Object.fromEntries(Object.entries(F.v).map(([k, v]) => [k, v.now]));
+  const m = small.matches, s = mix(F.heroS, m ? 0.52 : 0.78, side), x = mix(0, m ? 0 : 0.17 * F.w, side), y = mix(F.heroY, m ? -0.2 * F.h : 0, side);
   set(F.house, 'transform', `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`);
-  set(F.edge, 'opacity', k.toFixed(3));
-  set(F.shade, 'opacity', (1 - seg(u, 0.3, 0.9)).toFixed(3));
-
-  // Photograph: night, gone, rising from the ground, complete
-  const built = u > 2.8, up = 0.42 * seg(u, 3.0, 3.8) + 0.58 * seg(u, 4.15, 4.75);
-  set(F.night, 'opacity', (built ? 1 : 1 - seg(u, 0.55, 1.1)).toFixed(3));
-  const cut = built ? mix(94, -8, up) : -8;
+  set(F.edge, 'opacity', side.toFixed(3));
+  set(F.shade, 'opacity', (1 - side).toFixed(3));
+  const cut = mix(94, -8, up);
+  set(F.night, 'opacity', dim.toFixed(3));
   set(F.night, '--cut', cut.toFixed(2) + '%');
   set(F.scan, 'transform', `translate3d(0,${((cut / 100) * F.bh).toFixed(1)}px,0)`);
-  set(F.scan, 'opacity', built ? (seg(u, 2.95, 3.1) * (1 - seg(u, 4.6, 4.78))).toFixed(3) : '0');
-
-  // Scrolling only says whether the lights are on or off. The glow itself runs on its own time (see site.css)
-  film.classList.toggle('lights-off', u > 0.3 && u < 4.75); film.classList.toggle('home-ready', u > 4.75);
-  const seen = (built ? 1 : 1 - seg(u, 0.55, 1.1)).toFixed(3); F.wins.forEach((w) => set(w, 'opacity', seen));
-
-  // Lines
-  drawTo(F.l, u > 5.2 ? 0 : seg(u, 0.55, 2.6)); set(F.lines, 'opacity', (1 - seg(u, 4.4, 4.95)).toFixed(3));
-  drawTo(F.s, seg(u, 2.85, 3.7)); set(F.scaffold, 'opacity', (1 - seg(u, 4.1, 4.45)).toFixed(3));
-
-  // Words
-  const o = 1 - seg(u, 0.12, 0.5); beat(B.hero, o, -(1 - o) * 60);
-  const show = (el, a, b, c, d) => { const i = seg(u, a, b), e = c ? seg(u, c, d) : 0; beat(el, i * (1 - e), (1 - i) * 40 - e * 40); };
-  show(B.head, 0.8, 1.15, 1.75, 1.98); show(B.s1, 2.02, 2.25, 2.85, 3.03); show(B.s2, 3.1, 3.35, 4.05, 4.22); show(B.s3, 4.4, 4.7);
-  [...F.ticks.children].forEach((i, n) => set(i, '--on', seg(u, [2.0, 3.1, 4.4][n], [2.95, 4.2, 5.6][n]).toFixed(3)));
-  set(F.ticks, 'opacity', seg(u, 1.9, 2.1).toFixed(3));
-  return F.u !== goal;
+  set(F.scan, 'opacity', (clamp(up * 12) * clamp((1 - up) * 12)).toFixed(3));
+  drawTo(F.l, draw); set(F.lines, 'opacity', plan.toFixed(3));
+  drawTo(F.s, crane); set(F.scaffold, 'opacity', site.toFixed(3));
+  return busy;
 }
 
 /* ---------- Living room and footer: once in view, everything slowly glows together ---------- */
@@ -102,10 +108,10 @@ $$('.about, .foot').forEach((el) => glow.observe(el));
 
 /* ---------- Frame loop: runs only while something is moving ---------- */
 let frame = 0;
-function tick() {
+function tick(now) {
   frame = 0;
   if (document.hidden) return;
-  if (drawFilm()) wake();
+  if (drawFilm(now)) wake();
 }
 function wake() { if (motion && !frame) frame = requestAnimationFrame(tick); }
 if (motion) {
