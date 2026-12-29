@@ -110,7 +110,7 @@ export const localities = [
     key: 'it-city', name: 'IT City', url: '/locations/it-city-mohali/',
     fact: 'Sectors 82A, 83A and 101A, with a 50-acre site allotted to Infosys.',
     title: 'Property in IT City Mohali: Area Guide', description: 'IT City, Mohali explained: Sectors 82A, 83A and 101A, the employers behind the plan, who the area suits, and what to check before buying there.',
-    image: 'office-towers', h1: 'Property in <em>IT City,</em> Mohali',
+    image: 'office-interior', h1: 'Property in <em>IT City,</em> Mohali',
     intro: 'IT City is GMADA’s planned technology district, covering Sectors 82A, 83A and 101A. It was drawn around employers first, with housing alongside, which gives it a different rhythm from Mohali’s older sectors.',
     body: [
       { h: 'Built around work', html: '<p>GMADA has allotted industrial plots here to technology companies, the largest being 50 acres to Infosys. If you or a tenant will work in the district, the short commute is the main reason to buy. If not, weigh it honestly against sectors with established markets and schools.</p>' },
@@ -124,7 +124,7 @@ export const localities = [
     key: 'airport-road', name: 'Airport Road', url: '/locations/airport-road-mohali/',
     fact: 'The PR-7 corridor, linking the Kharar side of the city with Zirakpur.',
     title: 'Property on Airport Road Mohali: Area Guide', description: 'A guide to Airport Road (PR-7), Mohali: the corridor between the Kharar side and Zirakpur, frontage versus inner streets, and road works to factor in.',
-    image: 'white-villa', h1: 'Property on <em>Airport Road,</em> Mohali',
+    image: 'low-rise', h1: 'Property on <em>Airport Road,</em> Mohali',
     intro: 'Airport Road, officially PR-7, is the 200-foot corridor that carries traffic between the Kharar side of Mohali, the airport and Zirakpur. An address “on Airport Road” can mean many different sectors, so the pocket matters more than the label.',
     body: [
       { h: 'Frontage or one street back', html: '<p>Property facing the road gets visibility, which suits showrooms, offices and food businesses. Homes usually do better a street or two behind it, where you keep the access and lose most of the noise. Ask for the exact distance from the carriageway.</p>' },
@@ -138,7 +138,7 @@ export const localities = [
 
 export const guides = [
   {
-    key: 'guide-rera', url: '/blog/how-to-check-rera-registration-punjab/', date: '2026-12-29', image: 'white-villa',
+    key: 'guide-rera', url: '/blog/how-to-check-rera-registration-punjab/', date: '2026-12-29', image: 'arches',
     name: 'How to check a project’s RERA registration in Punjab', title: 'How to Check RERA Registration in Punjab', description: 'A short walk-through for checking a housing project on the RERA Punjab website, what the record should tell you, and what registration does not promise.',
     intro: 'It takes a few minutes, costs nothing and can save you from the most expensive mistake a buyer can make.',
     body: [
@@ -151,7 +151,7 @@ export const guides = [
     ], faq: [],
   },
   {
-    key: 'guide-area', url: '/blog/carpet-area-built-up-area-super-area/', date: '2026-12-29', image: 'bright-interior',
+    key: 'guide-area', url: '/blog/carpet-area-built-up-area-super-area/', date: '2026-12-29', image: 'glass-stair',
     name: 'Carpet, built-up and super area, in plain words', title: 'Carpet Area vs Built-Up vs Super Area Explained', description: 'What carpet area, built-up area and super built-up area include, with a worked example showing how to compare the price of two flats fairly.',
     intro: 'Three numbers describe the same flat. Only one of them tells you how much room you will live in.',
     body: [

@@ -23,7 +23,7 @@ ${image ? `<div class="phero__img">${c.pic(image, { eager: true, portrait: true,
 <div class="wrap phero__in">${crumbs(c, trail)}<h1>${h1}</h1>${intro ? `<p>${intro}</p>` : ''}</div></section>`;
 
 const home = (c) => {
-  const slides = ['house-dusk', 'white-villa', 'villa-pool'];
+  const slides = ['house-dusk', 'villa-pool', 'facade'];
   const body = `
 <section class="hero" id="home" data-hero aria-roledescription="carousel" aria-label="Architecture photographs">
 <div class="hero__slides">${slides.map((s, i) => `<div class="hero__slide${i ? '' : ' is-on'}" data-slide>${i ? `<template>${c.pic(s, { portrait: true, alt: '' })}</template>` : c.pic(s, { eager: true, portrait: true, alt: '' })}</div>`).join('')}</div>
@@ -119,7 +119,7 @@ const about = (c) => {
   return {
     title: `About ${N}, Property Consultant in Mohali`, trail,
     description: `${N} helps buyers explore pre-launch, under-construction and ready-to-move property in Mohali, with assistance based on your needs and budget.`,
-    body: `${hero(c, { h1: 'A focused property search, <em>in one city.</em>', trail, image: 'white-villa' })}
+    body: `${hero(c, { h1: 'A focused property search, <em>in one city.</em>', trail, image: 'facade' })}
 <section class="wrap abt"><p class="lead">Whether you are planning your first home, looking for an upgrade or exploring an investment, ${N} helps you take the next step with a focused property search in Mohali.</p>
 <dl class="abt__list"><div><dt>Choice</dt><dd>Three property stages to explore: pre-launch, under-construction and ready-to-move.</dd></div><div><dt>Guidance</dt><dd>Assistance based on your needs, from the first question to the site visit.</dd></div><div><dt>Local focus</dt><dd>Property enquiries in Mohali, Punjab.</dd></div><div><dt>Personalised</dt><dd>Options based on your budget, not a list that fits everyone.</dd></div></dl></section>
 <section class="split"><div class="split__img" data-mask>${c.pic('bright-interior', { sizes: '(max-width: 900px) 100vw, 50vw' })}</div><div class="split__copy"><h2 data-lines>${heading('How we can', '<em>help you</em>')}</h2><div class="acc">${services.map(([t, d], i) => `<details name="services"${i ? '' : ' open'}><summary>${t}<i aria-hidden="true"></i></summary><div><p>${d}</p></div></details>`).join('')}</div></div></section>
@@ -168,9 +168,9 @@ export function allPages() {
     ['/properties/', listing({ crumb: 'Properties', title: 'Property for Sale in Mohali', description: 'Explore property for sale in Mohali by stage or by type: pre-launch, under-construction and ready-to-move, across flats, plots and commercial spaces.', h1: 'Property for sale <em>in Mohali</em>', intro: 'Start with when you want to move, or with what you want to own.', image: 'house-day', sections: [['By stage', stages], ['By type', categories]] })],
     ...stages.map((s) => [s.url, article('stage')(s)]),
     ...categories.map((s) => [s.url, article('category')(s)]),
-    ['/locations/', listing({ crumb: 'Locations', title: 'Areas of Mohali to Consider', description: 'Compare Aerocity, IT City and Airport Road before buying property in Mohali. Each guide explains the area, how it is changing and what to check.', h1: 'Where in Mohali <em>will you look?</em>', intro: 'Aerocity, IT City and Airport Road are close together on the map and quite different on the ground.', image: 'villa-pool', sections: [['', localities]] })],
+    ['/locations/', listing({ crumb: 'Locations', title: 'Areas of Mohali to Consider', description: 'Compare Aerocity, IT City and Airport Road before buying property in Mohali. Each guide explains the area, how it is changing and what to check.', h1: 'Where in Mohali <em>will you look?</em>', intro: 'Aerocity, IT City and Airport Road are close together on the map and quite different on the ground.', image: 'low-rise', sections: [['', localities]] })],
     ...localities.map((s) => [s.url, article('locality')(s)]),
-    ['/blog/', listing({ crumb: 'Guides', title: 'Property Buying Guides for Mohali', description: 'Plain-language guides for property buyers in Mohali: checking RERA registration in Punjab, and understanding carpet, built-up and super area.', h1: 'Guides for <em>careful buyers</em>', intro: 'Short reads on the things that are expensive to get wrong.', image: 'white-villa', sections: [['', guides]] })],
+    ['/blog/', listing({ crumb: 'Guides', title: 'Property Buying Guides for Mohali', description: 'Plain-language guides for property buyers in Mohali: checking RERA registration in Punjab, and understanding carpet, built-up and super area.', h1: 'Guides for <em>careful buyers</em>', intro: 'Short reads on the things that are expensive to get wrong.', image: 'glass-stair', sections: [['', guides]] })],
     ...guides.map((g) => [g.url, guide(g)]),
     ['/about/', about], ['/contact/', contact],
     ...legal.map((l) => [l.url, simple(l)]),

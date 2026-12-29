@@ -3,7 +3,7 @@
  * responsive AVIF / WebP / JPEG versions to assets/img. Outputs are committed, so this only
  * needs to run when stock.json changes.   npm run images [-- --placeholder]
  */
-import { readFile, mkdir } from 'node:fs/promises';
+import { readFile, mkdir, access } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +14,9 @@ const placeholder = process.argv.includes('--placeholder');
 await mkdir(out, { recursive: true });
 const stock = JSON.parse(await readFile(path.join(root, 'site/data/stock.json'), 'utf8'));
 let n = 0;
-for (const [name, { id, portrait, position }] of Object.entries(stock)) {
+await Promise.all(Object.entries(stock).map(async ([name, { id, portrait, position }]) => {
+  // Already made? Skip it. Use --force after changing a photograph's id.
+  if (!process.argv.includes('--force') && (await access(`${out}/${name}-portrait.webp`).then(() => true, () => false))) return;
   let buf;
   if (placeholder) {
     const h = (n++ * 47) % 360;
@@ -37,4 +39,4 @@ for (const [name, { id, portrait, position }] of Object.entries(stock)) {
     await p.clone().webp({ quality: 68 }).toFile(`${out}/${name}-portrait.webp`);
   }
   console.log('image', name);
-}
+}));
