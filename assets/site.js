@@ -45,14 +45,16 @@ if (motion) {
 const BEAT = 0.85, BEATS = 6.2;
 const layout = () => {
   if (!motion) return;
-  F.h = innerHeight; F.w = innerWidth; F.bw = F.house.offsetWidth; F.bh = F.house.offsetHeight;
+  F.h = F.view.offsetHeight; F.w = innerWidth; F.bw = F.house.offsetWidth; F.bh = F.house.offsetHeight;
   film.style.height = `${(BEAT * BEATS + 1) * 100}vh`;
   F.step = F.h * BEAT; $('[data-mark]').style.top = `${F.step * 1.35}px`;
   // Stand the house on top of the opening words, whatever the screen
   const o = F.beats.hero.getBoundingClientRect().top, text = Math.min(...[...F.beats.hero.children].map((c) => c.getBoundingClientRect().top - o));
-  F.heroY = clamp(text - F.h / 2 - 0.265 * F.bh, -0.34 * F.bh, (F.bh - F.h) / 2);
+  // On phones it also shrinks to fit between the header and the words
+  F.heroS = small.matches ? clamp((text - 46) / (0.56 * F.bh), F.w / F.bw, 1) : 1;
+  F.heroY = small.matches ? text - F.h / 2 - 0.285 * F.bh * F.heroS : clamp(text - F.h / 2 - 0.265 * F.bh, -0.34 * F.bh, (F.bh - F.h) / 2);
 };
-const drawTo = ([halo, core], d) => core.forEach((p, i) => { const s = (i / core.length) * 0.62, v = (1 - clamp((d - s) / 0.38)).toFixed(3); if (p._d !== v) { p._d = v; p.style.strokeDashoffset = v; halo[i].style.strokeDashoffset = v; } });
+const drawTo = ([halo, core], d) => core.forEach((p, i) => { const s = (i / core.length) * 0.62, v = (1 - clamp((d - s) / 0.38)).toFixed(3); if (p._d !== v) { p._d = v; for (const e of [p, halo[i]]) { e.style.strokeDashoffset = v; e.style.visibility = v === '1.000' ? 'hidden' : 'visible'; } } });
 const beat = (el, o, y = 0) => { set(el, 'opacity', o.toFixed(3)); set(el, 'visibility', o > 0.01 ? 'visible' : 'hidden'); set(el, 'transform', `translate3d(0,${y.toFixed(1)}px,0)`); };
 
 function drawFilm() {
@@ -64,7 +66,7 @@ function drawFilm() {
 
   // Where the house stands: full screen at first, then beside the words (above them on phones)
   const k = seg(u, 0.35, 1.25), heroY = F.heroY;
-  const s = mix(1 + 0.03 * (1 - seg(u, 0, 0.5)), m ? 0.52 : 0.78, k), x = mix(0, m ? 0 : 0.17 * F.w, k), y = mix(heroY, m ? -0.2 * F.h : 0, k);
+  const s = mix(F.heroS * (1 + (m ? 0 : 0.03) * (1 - seg(u, 0, 0.5))), m ? 0.52 : 0.78, k), x = mix(0, m ? 0 : 0.17 * F.w, k), y = mix(heroY, m ? -0.2 * F.h : 0, k);
   set(F.house, 'transform', `translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`);
   set(F.edge, 'opacity', k.toFixed(3));
   set(F.shade, 'opacity', (1 - seg(u, 0.3, 0.9)).toFixed(3));
@@ -77,9 +79,9 @@ function drawFilm() {
   set(F.scan, 'transform', `translate3d(0,${((cut / 100) * F.bh).toFixed(1)}px,0)`);
   set(F.scan, 'opacity', built ? (seg(u, 2.95, 3.1) * (1 - seg(u, 4.6, 4.78))).toFixed(3) : '0');
 
-  // Every window dims together, and glows again together once the home is ready
-  const on = (built ? seg(u, 4.65, 5.5) : 1 - seg(u, 0.12, 0.6)).toFixed(3); F.wins.forEach((w) => set(w, 'opacity', on));
-  set(F.lit, 'opacity', (0.9 * seg(u, 5.3, 5.9)).toFixed(3));
+  // Scrolling only says whether the lights are on or off. The glow itself runs on its own time (see site.css)
+  film.classList.toggle('lights-off', u > 0.3 && u < 4.75); film.classList.toggle('home-ready', u > 4.75);
+  const seen = (built ? 1 : 1 - seg(u, 0.55, 1.1)).toFixed(3); F.wins.forEach((w) => set(w, 'opacity', seen));
 
   // Lines
   drawTo(F.l, u > 5.2 ? 0 : seg(u, 0.55, 2.6)); set(F.lines, 'opacity', (1 - seg(u, 4.4, 4.95)).toFixed(3));
@@ -94,26 +96,15 @@ function drawFilm() {
   return F.u !== goal;
 }
 
-/* ---------- Living room ---------- */
-const scenes = motion ? $$('[data-scene]').map((el) => { const box = $('[data-box]', el); return { box, on: $('[data-on]', box) }; }).filter((s) => s.on) : [];
-const benefits = $$('[data-benefits] > div');
-function drawScene(s) {
-  const r = s.box.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return;
-  const q = clamp((innerHeight - r.top) / (innerHeight + r.height));
-  set(s.on, 'opacity', (0.9 * seg(q, 0.34, 0.5)).toFixed(3));
-  benefits.forEach((b, i) => b.classList.toggle('on', b.getBoundingClientRect().top < innerHeight * (0.9 - i * 0.03)));
-}
-
-/* ---------- Footer: sky and windows slowly glow together when it comes into view ---------- */
-new IntersectionObserver(([e], io) => { if (e.isIntersecting) { e.target.classList.add('glowing'); io.disconnect(); } }, { threshold: 0.35 }).observe($('[data-foot]'));
+/* ---------- Living room and footer: once in view, everything slowly glows together ---------- */
+const glow = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('glowing'); glow.unobserve(e.target); } }), { rootMargin: '0px 0px -35% 0px' });
+$$('.about, .foot').forEach((el) => glow.observe(el));
 
 /* ---------- Frame loop: runs only while something is moving ---------- */
 let frame = 0;
 function tick() {
   frame = 0;
   if (document.hidden) return;
-  scenes.forEach(drawScene);
   if (drawFilm()) wake();
 }
 function wake() { if (motion && !frame) frame = requestAnimationFrame(tick); }
