@@ -4,7 +4,7 @@ One page, plain HTML, CSS and JavaScript. No build step. GitHub Pages serves the
 
 - `index.html`: all the text
 - `assets/site.css`: the look
-- `assets/site.js`: the light, the scroll film and the enquiry form
+- `assets/site.js`: the scroll film, the lighting and the enquiry form
 
 ## Connect the enquiry form
 

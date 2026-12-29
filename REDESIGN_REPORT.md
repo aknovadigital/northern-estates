@@ -6,15 +6,15 @@ Branch: `redesign/mohali-premium-v2`. Nothing was pushed to `main` and nothing w
 
 One page with only the text from the `main` site: opening, three property stages, about, enquiry form, footer. The earlier multi-page version, with its extra pages and copy, is gone from this branch.
 
-The design idea is one house at night, lit by the visitor.
+The design idea is one house at night, lit as the visitor scrolls.
 
-1. **Opening.** Windows come on one by one. The pointer is a lamp that shows the house in daylight colour.
+1. **Opening.** Windows come on one by one.
 2. **Three stages.** Scrolling turns the lights off, then the same house is drawn as a glowing plan (Pre-Launch), built from the ground up behind scaffolding and a crane (Under-Construction), and lit again (Ready-to-Move).
 3. **About.** A dark living room that lights up as it is scrolled into view.
 4. **Enquiry.** The house gets brighter with each required field completed.
-5. **Footer.** A silhouette against a glowing sky. The glow follows the pointer and nearby windows switch on.
+5. **Footer.** A silhouette against a glowing sky. The glow drifts slowly by itself and nearby windows switch on.
 
-On phones and tablets the light moves by itself. With reduced motion, or without JavaScript, everything is shown as a still page.
+Nothing follows the cursor. With reduced motion, or without JavaScript, everything is shown as a still page.
 
 ## Checks, run locally on 29 December 2026
 

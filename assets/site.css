@@ -28,7 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 
 /* Buttons carry their own light */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.8rem 1.8rem;font-weight:700;font-size:.95rem;color:#14100a;background:var(--gold);border-radius:3px;overflow:hidden;white-space:nowrap;isolation:isolate;box-shadow:0 0 0 rgb(255 205 130/0);transition:box-shadow .5s,color .3s}
-.btn::before{content:"";position:absolute;z-index:-1;width:260px;height:260px;left:var(--bx,50%);top:var(--by,120%);margin:-130px;border-radius:50%;background:radial-gradient(closest-side,#fff3d9,rgb(255 225 165/.75) 40%,transparent);opacity:0;transition:opacity .4s}
+.btn::before{content:"";position:absolute;z-index:-1;width:260px;height:260px;left:50%;top:50%;margin:-130px;border-radius:50%;background:radial-gradient(closest-side,#fff3d9,rgb(255 225 165/.75) 40%,transparent);opacity:0;transition:opacity .4s}
 .btn:hover,.btn:focus-visible{box-shadow:0 0 46px rgb(255 200 120/.5)}
 .btn:hover::before{opacity:1}
 .btn-ghost{background:rgb(5 11 10/.35);color:var(--white);box-shadow:inset 0 0 0 1px rgb(255 216 153/.55)}
@@ -53,22 +53,20 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .house{position:absolute;left:50%;top:50%;width:var(--bw);aspect-ratio:3/2;transform:translate(-50%,-50%)}
 .house>*,.house img{position:absolute;inset:0;width:100%;height:100%}
 .wins i{position:absolute;inset:0}
-.lit,.lamp>div,.room-on,.porch-on{background-size:cover;background-position:center}
-.warm .house .lit,.warm .house .lamp>div{background-image:url(img/house-lit-1440.avif)}
+.lit,.room-on,.porch-on{background-size:cover;background-position:center}
+.warm .house .lit{background-image:url(img/house-lit-1440.avif)}
 .lines{fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .lines .core{stroke:#ffe3b0;stroke-width:1.7}.lines .halo{stroke:#ffb95a;stroke-width:9;stroke-opacity:.13}
 .lines path{stroke-dasharray:1;stroke-dashoffset:1}
 .scaffold .core{stroke:#8fd3bf;stroke-width:1.5}.scaffold .halo{stroke:#39b894;stroke-opacity:.14}
 .scaffold circle{fill:#ff7a59;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.15}}
-.lamp{width:min(46vw,620px)!important;height:min(46vw,620px)!important;inset:0 auto auto 0!important;position:absolute;overflow:hidden;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 12%,rgb(0 0 0/.72) 38%,rgb(0 0 0/.22) 70%,transparent);mask-image:radial-gradient(closest-side,#000 12%,rgb(0 0 0/.72) 38%,rgb(0 0 0/.22) 70%,transparent);will-change:transform}
-.lamp>div{position:absolute;left:0;top:0;will-change:transform}
 .edge-b{background:linear-gradient(transparent 76%,var(--black) 97%)}
 
 .house>.edge{inset:-3px;width:auto;height:auto}
 .edge-s{background:linear-gradient(90deg,var(--black) 1%,rgb(5 11 10/.8) 12%,transparent 34%,transparent 86%,var(--black) 99%),linear-gradient(var(--black),transparent 20%);opacity:0}
 .scan{height:2px!important;inset:0 6% auto!important;width:auto!important;background:linear-gradient(90deg,transparent,var(--light) 20%,#fff 50%,var(--light) 80%,transparent);box-shadow:0 0 60px 14px rgb(255 190 95/.5);opacity:0}
-.lines,.scaffold,.lit,.scan,.lamp{display:none}
+.lines,.scaffold,.lit,.scan{display:none}
 
 /* Film, still version (no script or reduced motion) */
 .film{position:relative}
@@ -89,7 +87,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 /* Film, moving */
 .is-film .view{position:sticky;top:0;height:100vh;height:100svh}
 .is-film .house{top:50%;transform:translate(-50%,-50%);will-change:transform}
-.is-film .film :is(.lines,.lit,.scan,.lamp){display:block}
+.is-film .film :is(.lines,.lit,.scan){display:block}
 .is-film .night{-webkit-mask-image:linear-gradient(transparent var(--cut,-8%),#000 calc(var(--cut,-8%) + 6%));mask-image:linear-gradient(transparent var(--cut,-8%),#000 calc(var(--cut,-8%) + 6%))}
 .is-film .film .lit{opacity:0}
 .is-film .beat{position:absolute;inset:0}
@@ -123,9 +121,8 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .room img,.porch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .room-dark{filter:brightness(.2) saturate(.6)}.room-on{position:absolute;inset:0}
 .motion .room-on{opacity:0}
-.warm .room-on,.warm .room .lamp>div{background-image:url(img/inside-1800.avif)}
+.warm .room-on{background-image:url(img/inside-1800.avif)}
 .room::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--black) 1%,rgb(5 11 10/.55) 24%,transparent 46%),linear-gradient(var(--black),transparent 20%,transparent 78%,var(--black));pointer-events:none}
-.motion :is(.room,.porch) .lamp{display:block}
 .about-copy{position:relative;z-index:1;width:min(47vw,46rem);padding:8rem 0 8rem var(--gut)}
 .intro{color:#dbe3df;margin:1.7rem 0 2.2rem;max-width:32em}
 .benefits{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;max-width:34rem}
@@ -139,10 +136,10 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 /* Contact: the front door */
 .contact{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:var(--black)}
 .porch{position:absolute;inset:0 48% 0 0;overflow:hidden}
-.porch img,.porch-on,.porch .lamp>div{object-position:50% 72%;background-position:50% 72%}
+.porch img,.porch-on{object-position:50% 72%;background-position:50% 72%}
 .porch-dark{filter:brightness(.42) saturate(.6)}
 .porch-on{position:absolute;inset:0;opacity:0;transition:opacity 1.3s var(--ease)}
-.warm .porch-on,.warm .porch .lamp>div{background-image:url(img/front-1400.avif)}
+.warm .porch-on{background-image:url(img/front-1400.avif)}
 .porch::after{content:"";position:absolute;inset:0;background:radial-gradient(75% 34% at 38% 58%,rgb(5 11 10/.62),transparent),linear-gradient(90deg,rgb(5 11 10/.5),rgb(5 11 10/.3) 55%,var(--black) 99%),linear-gradient(var(--black),transparent 18%,transparent 70%,var(--black));pointer-events:none}
 .contact-copy{position:relative;z-index:1;padding:8rem 3rem 8rem var(--gut)}
 .contact-copy h2{font-size:clamp(2.8rem,5vw,5.2rem);filter:drop-shadow(0 0 24px rgb(5 11 10/.8))}
@@ -209,19 +206,18 @@ html:not(.js) :is(.room-dark,.porch-dark){filter:brightness(.75)}
   .kicker{margin-bottom:.8rem;font-size:.72rem}
   .hero{grid-template-columns:minmax(0,1fr);align-content:end;gap:1rem;padding-bottom:1.6rem}
   .hero h1{font-size:clamp(2.9rem,13.4vw,4.4rem);text-wrap:balance}
-  .warm .room-on,.warm .room .lamp>div{background-image:url(img/inside-960.avif)}.warm .porch-on,.warm .porch .lamp>div{background-image:url(img/front-800.avif)}
+  .warm .room-on{background-image:url(img/inside-960.avif)}.warm .porch-on{background-image:url(img/front-800.avif)}
   .hero-side>p{margin-bottom:1rem;font-size:1rem;line-height:1.55}.hero-side ul{margin-top:.9rem;font-size:.84rem;gap:.1rem 1rem}
   .hero .btn{flex:1;padding-inline:.8rem;white-space:nowrap}
   .shade{background:linear-gradient(0deg,var(--black) 30%,rgb(5 11 10/.7) 48%,transparent 66%)}
   .is-film .beat:not(.hero){top:auto;bottom:clamp(4.4rem,11svh,6.5rem);translate:none;width:100%;padding-inline:var(--gut)}
   .stage>p:not(.kicker){margin:1rem 0 .7rem}
   .opening>p:last-child{margin-top:1rem}
-  .lamp{width:300px!important;height:300px!important}
   .grid{grid-template-columns:minmax(0,1fr);gap:1.3rem}
   .foot-end{flex-direction:column}.foot nav{gap:1.5rem;flex-wrap:wrap}
   .foot .foot-house{width:max(100vw,76vh);bottom:4.2rem;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 84%,transparent)}
   .sky::before{inset:30% -30% 10%}.glow{width:900px;margin:-300px 0 0 -450px}
 }
 @media(max-height:640px) and (min-width:761px){h1{font-size:clamp(3rem,6vw,5rem)}h2{font-size:clamp(2.4rem,4.4vw,4rem)}h3{font-size:clamp(2.2rem,3.6vw,3.4rem)}}
-@media(min-width:1100px){.warm .house .lit,.warm .house .lamp>div{background-image:url(img/house-lit-2400.avif)}}
+@media(min-width:1100px){.warm .house .lit{background-image:url(img/house-lit-2400.avif)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -32,27 +32,8 @@ $$('[data-words]').forEach((h) => {
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { h.classList.add('on'); io.disconnect(); } }, { rootMargin: '0px 0px -22% 0px' }).observe(h);
 });
 
-/* ---------- Light: one pointer shared by every scene ---------- */
-const mouse = { x: innerWidth * 0.62, y: innerHeight * 0.45, seen: false };
-addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !touch) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.seen = true; wake(); } }, { passive: true });
-// Without a mouse the light wanders by itself
-const aim = (t, r) => (mouse.seen ? mouse : { x: r.left + r.width * (0.5 + 0.34 * Math.sin(t / 2300)), y: r.top + r.height * (0.48 + 0.2 * Math.sin(t / 1500 + 1)) });
-
-/* A lamp is a soft round window that moves over a hidden, fully lit copy of the picture.
-   Both parts only ever use transform, which keeps it smooth on modest hardware. */
-class Lamp {
-  constructor(el, box) { this.el = el; this.inner = el.firstElementChild; this.box = box; this.x = this.y = null; this.size(); }
-  size() { this.w = this.box.offsetWidth; this.h = this.box.offsetHeight; this.r = this.el.offsetWidth / 2; this.inner.style.width = this.w + 'px'; this.inner.style.height = this.h + 'px'; }
-  to(x, y) {
-    if (this.x === null) { this.x = x; this.y = y; }
-    const dx = x - this.x, dy = y - this.y;
-    this.x += dx * 0.11; this.y += dy * 0.11;
-    const a = this.x - this.r, b = this.y - this.r;
-    this.el.style.transform = `translate3d(${a.toFixed(1)}px,${b.toFixed(1)}px,0)`;
-    this.inner.style.transform = `translate3d(${(-a).toFixed(1)}px,${(-b).toFixed(1)}px,0)`;
-    return Math.abs(dx) + Math.abs(dy) > 0.3;
-  }
-}
+/* ---------- Light that drifts by itself (footer sky) ---------- */
+const drift = (t, r) => ({ x: r.left + r.width * (0.62 + 0.13 * Math.sin(t / 3800)), y: r.top + r.height * (0.3 + 0.09 * Math.sin(t / 2600 + 1)) });
 
 /* ---------- The film: lit home, then drawn, built and lit again ---------- */
 const film = $('[data-film]');
@@ -61,7 +42,6 @@ if (motion) {
   root.classList.add('is-film');
   for (const k of ['view', 'house', 'night', 'lit', 'lines', 'scaffold', 'scan', 'edge', 'shade', 'ticks']) F[k] = $(`[data-${k}]`, film);
   F.wins = $$('[data-win]', film); F.beats = {}; $$('[data-beat]', film).forEach((b) => { F.beats[b.dataset.beat] = b; });
-  F.lamp = new Lamp($('[data-lamp]', F.house), F.house);
   F.draw = (svg) => [$$('.halo path', svg), $$('.core path', svg)];
   F.l = F.draw(F.lines); F.s = F.draw(F.scaffold); F.u = 0;
 }
@@ -71,7 +51,6 @@ const layout = () => {
   F.h = innerHeight; F.w = innerWidth; F.bw = F.house.offsetWidth; F.bh = F.house.offsetHeight;
   film.style.height = `${(BEAT * BEATS + 1) * 100}vh`;
   F.step = F.h * BEAT; $('[data-mark]').style.top = `${F.step * 1.35}px`;
-  F.lamp.size();
   // Stand the house on top of the opening words, whatever the screen
   const o = F.beats.hero.getBoundingClientRect().top, text = Math.min(...[...F.beats.hero.children].map((c) => c.getBoundingClientRect().top - o));
   F.heroY = clamp(text - F.h / 2 - 0.265 * F.bh, -0.34 * F.bh, (F.bh - F.h) / 2);
@@ -79,7 +58,7 @@ const layout = () => {
 const drawTo = ([halo, core], d) => core.forEach((p, i) => { const s = (i / core.length) * 0.62, v = (1 - clamp((d - s) / 0.38)).toFixed(3); if (p._d !== v) { p._d = v; p.style.strokeDashoffset = v; halo[i].style.strokeDashoffset = v; } });
 const beat = (el, o, y = 0) => { set(el, 'opacity', o.toFixed(3)); set(el, 'visibility', o > 0.01 ? 'visible' : 'hidden'); set(el, 'transform', `translate3d(0,${y.toFixed(1)}px,0)`); };
 
-function drawFilm(t) {
+function drawFilm() {
   const r = film.getBoundingClientRect();
   if (r.bottom < 0 || r.top > F.h) return false;
   const goal = clamp(-r.top / F.step, 0, BEATS), gap = goal - F.u;
@@ -115,46 +94,34 @@ function drawFilm(t) {
   show(B.head, 0.8, 1.15, 1.75, 1.98); show(B.s1, 2.02, 2.25, 2.85, 3.03); show(B.s2, 3.1, 3.35, 4.05, 4.22); show(B.s3, 4.4, 4.7);
   [...F.ticks.children].forEach((i, n) => set(i, '--on', seg(u, [2.0, 3.1, 4.4][n], [2.95, 4.2, 5.6][n]).toFixed(3)));
   set(F.ticks, 'opacity', seg(u, 1.9, 2.1).toFixed(3));
-
-  // Lamp, in the house's own coordinates
-  const p = aim(t, { left: 0, top: 0, width: F.w, height: F.h * (m ? 0.6 : 1) });
-  const left = F.w / 2 + x - (F.bw * s) / 2, tp = F.h / 2 + y - (F.bh * s) / 2 + Math.min(0, r.bottom - F.h) + Math.max(0, r.top);
-  const go = F.lamp.to((p.x - left) / s, (p.y - tp) / s);
-  return go || F.u !== goal || !mouse.seen;
+  return F.u !== goal;
 }
 
-/* ---------- Room and porch ---------- */
-const scenes = motion ? $$('[data-scene]').map((el) => { const box = $('[data-lampbox]', el); return { el, box, lamp: new Lamp($('[data-lamp]', box), box), on: $('[data-on]', box) }; }) : [];
+/* ---------- Living room ---------- */
+const scenes = motion ? $$('[data-scene]').map((el) => { const box = $('[data-box]', el); return { box, on: $('[data-on]', box) }; }).filter((s) => s.on) : [];
 const benefits = $$('[data-benefits] > div');
-function drawScene(s, t) {
+function drawScene(s) {
   const r = s.box.getBoundingClientRect();
-  if (r.bottom < 0 || r.top > innerHeight) return false;
-  if (s.on) {
-    const q = clamp((innerHeight - r.top) / (innerHeight + r.height));
-    set(s.on, 'opacity', ((touch ? 0.92 : 0.62) * seg(q, 0.34, 0.5)).toFixed(3));
-    benefits.forEach((b, i) => b.classList.toggle('on', b.getBoundingClientRect().top < innerHeight * (0.9 - i * 0.03)));
-  }
-  const p = aim(t, r);
-  return s.lamp.to(p.x - r.left, p.y - r.top) || !mouse.seen;
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  const q = clamp((innerHeight - r.top) / (innerHeight + r.height));
+  set(s.on, 'opacity', (0.9 * seg(q, 0.34, 0.5)).toFixed(3));
+  benefits.forEach((b, i) => b.classList.toggle('on', b.getBoundingClientRect().top < innerHeight * (0.9 - i * 0.03)));
 }
 
-/* ---------- Footer: a glow follows the light, and windows come on as it gets near ---------- */
+/* ---------- Footer: a glow drifts across the sky, and windows come on as it gets near ---------- */
 const foot = $('[data-foot]'), glow = $('[data-glow]'), fhouse = $('.foot-house'), fwins = $$('[data-win]', foot).map((el) => ({ el, c: el.dataset.win.split(' ').map(Number), v: 0 }));
-const G = { x: null, y: null };
 function drawFoot(t) {
   const f = foot.getBoundingClientRect();
   if (f.top > innerHeight || f.bottom < 0) return false;
-  const r = fhouse.getBoundingClientRect(), p = aim(t, { left: 0, top: r.top + r.height * 0.2, width: innerWidth, height: r.height * 0.55 });
-  if (G.x === null) { G.x = p.x; G.y = p.y; }
-  const dx = p.x - G.x, dy = p.y - G.y; G.x += dx * 0.09; G.y += dy * 0.09;
+  const r = fhouse.getBoundingClientRect(), G = drift(t, { left: 0, top: r.top + r.height * 0.2, width: innerWidth, height: r.height * 0.55 });
   glow.style.transform = `translate3d(${G.x.toFixed(1)}px,${(G.y - f.top).toFixed(1)}px,0)`;
-  const reach = Math.max(230, r.width * 0.3); let busy = Math.abs(dx) + Math.abs(dy) > 0.3;
+  const reach = Math.max(230, r.width * 0.3);
   for (const w of fwins) {
     const d = Math.hypot(G.x - (r.left + w.c[0] * r.width), G.y - (r.top + w.c[1] * r.height)), goal = 1 - seg(d, reach * 0.3, reach);
-    w.v += (goal - w.v) * 0.1; if (Math.abs(goal - w.v) > 0.004) busy = true;
+    w.v += (goal - w.v) * 0.1;
     set(w.el, 'opacity', w.v.toFixed(3));
   }
-  return busy || !mouse.seen;
+  return true;
 }
 
 /* ---------- Frame loop: runs only while something is moving ---------- */
@@ -162,8 +129,8 @@ let frame = 0;
 function tick(t) {
   frame = 0;
   if (document.hidden) return;
-  let busy = drawFilm(t);
-  for (const s of scenes) busy = drawScene(s, t) || busy;
+  let busy = drawFilm();
+  scenes.forEach(drawScene);
   busy = drawFoot(t) || busy;
   if (busy) wake();
 }
@@ -171,13 +138,13 @@ function wake() { if (motion && !frame) frame = requestAnimationFrame(tick); }
 if (motion) {
   layout(); wake();
   let lastW = innerWidth, lastH = innerHeight;
-  addEventListener('resize', () => { if (touch && innerWidth === lastW && Math.abs(innerHeight - lastH) < 140) return; lastW = innerWidth; lastH = innerHeight; layout(); scenes.forEach((s) => s.lamp.size()); wake(); });
+  addEventListener('resize', () => { if (touch && innerWidth === lastW && Math.abs(innerHeight - lastH) < 140) return; lastW = innerWidth; lastH = innerHeight; layout(); wake(); });
   document.fonts?.ready.then(() => { layout(); wake(); });
-  addEventListener('load', () => { scenes.forEach((s) => s.lamp.size()); wake(); });
+  addEventListener('load', () => { wake(); });
   document.addEventListener('visibilitychange', wake);
   // The fully lit photographs are only needed once the visitor starts to look around
   const warm = () => root.classList.add('warm');
-  addEventListener('load', () => setTimeout(warm, 1200)); addEventListener('pointermove', warm, { once: true }); addEventListener('scroll', warm, { once: true, passive: true });
+  addEventListener('load', () => setTimeout(warm, 1200)); addEventListener('scroll', warm, { once: true, passive: true });
 } else root.classList.add('warm');
 
 const places = ['home', 'properties', 'about', 'contact'].map((id) => [document.getElementById(id), $(`#nav a[href="#${id}"]`)]);
@@ -188,9 +155,6 @@ const onScroll = () => {
   wake();
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-/* Light inside buttons follows the pointer */
-$$('.btn').forEach((b) => b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', `${e.clientX - r.left}px`); b.style.setProperty('--by', `${e.clientY - r.top}px`); }));
 
 /* ---------- Enquiry form: the house lights up as it is filled in ---------- */
 const form = $('#enquiry-form'), porch = $('[data-porch]'), need = $$('[required]', form), status_ = $('.status', form);
