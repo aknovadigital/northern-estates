@@ -6,9 +6,9 @@ One page, plain HTML, CSS and JavaScript. No build step. GitHub Pages serves the
 - `assets/site.css`: the look
 - `assets/site.js`: the scroll film, the lighting and the enquiry form
 
-## Add the phone number
+## Phone number and address
 
-Set `PHONE` on the first lines of `assets/site.js` to the business number, digits only with the country code (`91XXXXXXXXXX`). That one change shows the number in the footer, switches on every Call and WhatsApp button, and makes the enquiry form open WhatsApp with the enquiry filled in. If WhatsApp uses a different number, set `WHATSAPP` as well. Until then the buttons say the number has not been added and the form says nothing has been sent.
+The number is in two places: `PHONE` at the top of `assets/site.js` (every button and the enquiry form) and `index.html` (search for `9815048282` and `98150 48282`), so the links work without JavaScript. If WhatsApp ever uses a different number, set `WHATSAPP` as well. The address is in `index.html`: enquiry section, footer and the search data in the head.
 
 After editing the CSS or JS, raise the `?v=` number in `index.html` so browsers fetch the new file.
 

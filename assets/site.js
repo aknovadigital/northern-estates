@@ -3,7 +3,7 @@
    It switches on every Call and WhatsApp button and the enquiry form.
    While it is empty, they say plainly that the number has not been added.
    WHATSAPP: change only if WhatsApp uses a different number. */
-const PHONE = '';
+const PHONE = '919815048282';
 const WHATSAPP = PHONE;
 
 const $ = (s, r = document) => r.querySelector(s);
