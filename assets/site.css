@@ -165,14 +165,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 .status{outline-offset:8px}.status:not(:empty){margin-top:1.2rem;border-left:2px solid var(--light);padding-left:1rem}.status a{text-decoration:underline}
 
 /* Footer: another home, whose lights slowly come on */
-.foot{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--black);padding:clamp(5rem,12vh,8rem) var(--gut) calc(1.4rem + env(safe-area-inset-bottom))}
+.foot{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--black);padding:clamp(7.6rem,14vh,9.5rem) var(--gut) calc(1.4rem + env(safe-area-inset-bottom))}
 .sky{position:absolute;inset:0;overflow:hidden}
 .sky img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .motion .sky .on{opacity:0;transition:opacity 3.6s .2s cubic-bezier(.45,0,.3,1)}.motion .glowing .sky .on{opacity:1}
 .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--black) 8%,rgb(5 11 10/.72) 26%,transparent 50%,transparent 74%,var(--black) 99%)}
 .foot-top,.foot-end{position:relative;z-index:1}
 .foot-top{display:flex;justify-content:space-between;gap:2rem 4rem;flex-wrap:wrap}
-.foot-top p{color:var(--soft);max-width:36em;margin-top:.9rem}.foot address{margin-top:.8rem;font-style:normal;line-height:1.6;color:var(--white)}
+.foot-top p{color:var(--soft);max-width:36em}.foot address{margin-top:.8rem;font-style:normal;line-height:1.6;color:var(--white)}
 .reach{text-align:right}.reach .number{display:inline-block;padding:.4rem 0;margin-bottom:.9rem;font:500 clamp(1.7rem,2.6vw,2.6rem)/1.1 var(--serif);font-variant-numeric:lining-nums;transition:color .3s,text-shadow .4s}.reach .number:hover{color:var(--light);text-shadow:0 0 30px rgb(255 205 130/.9)}
 .reach .row{justify-content:flex-end}.btn svg{width:20px;height:20px;margin-right:.6rem}.btn>span{display:inline-flex;align-items:center}
 /* Small call and WhatsApp buttons, phones only */
@@ -224,9 +224,9 @@ html:not(.js) .room-dark{filter:brightness(.75)}html:not(.js) .porch-on{opacity:
   .quick a+a{background:var(--gold);color:#14100a;box-shadow:0 0 26px rgb(255 200 120/.35),0 6px 22px rgb(0 0 0/.5)}.quick svg{width:23px;height:23px}
   .quick:is(.away,.typing),.menu .quick{opacity:0;visibility:hidden;transform:translateY(12px)}
   .hero-side ul{padding-right:7.4rem}.form{padding-bottom:7rem}
-  .foot{padding-top:5.4rem}
-  .foot{min-height:max(100vh,770px);min-height:max(100svh,770px)}
-  .sky{top:auto;height:calc(100% - 386px)}.sky img{object-position:8% 50%}
+  .foot{padding-top:6rem}
+  .foot{min-height:max(100vh,720px);min-height:max(100svh,720px)}
+  .sky{top:auto;height:calc(100% - 338px)}.sky img{object-position:8% 50%}
   .sky::after{background:linear-gradient(var(--black),rgb(5 11 10/.45) 14%,transparent 32%,transparent 72%,var(--black) 97%)}
 }
 @media(max-width:760px) and (max-height:700px){.hero{gap:.8rem;padding-bottom:1.1rem}.hero h1{font-size:clamp(2.7rem,12vw,3.4rem)}.hero .kicker{margin-bottom:.6rem}.hero-side>p{margin-bottom:.8rem;font-size:.96rem}.hero .btn{min-height:50px}.hero-side ul{margin-top:.6rem}}

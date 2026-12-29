@@ -33,6 +33,7 @@ The lights glow on their own timing. Nothing follows the cursor and nothing stop
 
 - The page title is "Property Dealer in Mohali | Northern Estates", from the brief.
 - The repeated menu in the footer and the AKNOVA Digital credit were removed on request.
+- The logo was replaced with a new one the client approved: an N under a gold roof. The old one is in the git history.
 - Plots & Lands was added on request. Its description and link text are new and should be confirmed with the client.
 - The form's developer note ("Please connect a lead destination…") was left out.
 - Form error and status messages, and the 404 page, are new.
